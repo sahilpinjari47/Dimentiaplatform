@@ -1,0 +1,72 @@
+{
+  "status": "trained",
+  "model_name": "ANN / MLP (64, 32)",
+  "algorithm": "Multilayer Perceptron (ReLU hidden layers; Adam optimizer)",
+  "dataset": "data/alzheimers_disease_data.csv",
+  "features": [
+    "Age",
+    "MMSE",
+    "FunctionalAssessment",
+    "ADL",
+    "MemoryComplaints",
+    "BehavioralProblems",
+    "Confusion",
+    "Disorientation",
+    "DifficultyCompletingTasks",
+    "Forgetfulness"
+  ],
+  "target": "Diagnosis",
+  "random_state": 42,
+  "test_size": 0.2,
+  "train_rows": 1719,
+  "test_rows": 430,
+  "accuracy": 0.8744,
+  "precision": 0.8267,
+  "recall": 0.8158,
+  "f1": 0.8212,
+  "confusion_matrix": [
+    [
+      252,
+      26
+    ],
+    [
+      28,
+      124
+    ]
+  ],
+  "confusion_matrix_labels": [
+    "No Alzheimer's (0)",
+    "Alzheimer's (1)"
+  ],
+  "classification_report": {
+    "No Alzheimer's": {
+      "precision": 0.9,
+      "recall": 0.9064748201438849,
+      "f1-score": 0.9032258064516129,
+      "support": 278.0
+    },
+    "Alzheimer's": {
+      "precision": 0.8266666666666667,
+      "recall": 0.8157894736842105,
+      "f1-score": 0.8211920529801324,
+      "support": 152.0
+    },
+    "accuracy": 0.8744186046511628,
+    "macro avg": {
+      "precision": 0.8633333333333333,
+      "recall": 0.8611321469140477,
+      "f1-score": 0.8622089297158726,
+      "support": 430.0
+    },
+    "weighted avg": {
+      "precision": 0.874077519379845,
+      "recall": 0.8744186046511628,
+      "f1-score": 0.8742278284802989,
+      "support": 430.0
+    }
+  },
+  "epochs_run": 50,
+  "best_validation_score": 0.9147,
+  "trained_at_utc": "2026-10-27T10:56:24+00:00",
+  "disclaimer": "Research/educational dataset classification only; not a medical diagnosis."
+}

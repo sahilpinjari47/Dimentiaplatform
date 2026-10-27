@@ -1,0 +1,2557 @@
+{
+ "source": "Harmonized LASI Wave 1 (A.3), self-respondents aged 45+, USC Gateway to Global Aging Data",
+ "generated_note": "recall10_pct/cog_total are derived scores from LASI's 10-word recall, serial-7s and orientation items",
+ "min_n_for_state_norms": 60,
+ "national": {
+  "45-54": {
+   "n": 24449,
+   "immediate_recall_mean": 5.54,
+   "delayed_recall_mean": 4.4,
+   "serial7_mean": 2.71,
+   "orientation_mean": 3.31,
+   "recall10_pct": {
+    "10": 3.0,
+    "25": 4.0,
+    "50": 5.0,
+    "75": 6.0
+   },
+   "cog_total_p10": 9.0,
+   "cog_total_mean": 16.0
+  },
+  "55-64": {
+   "n": 20324,
+   "immediate_recall_mean": 5.12,
+   "delayed_recall_mean": 3.96,
+   "serial7_mean": 2.45,
+   "orientation_mean": 3.1,
+   "recall10_pct": {
+    "10": 2.5,
+    "25": 3.5,
+    "50": 4.5,
+    "75": 5.5
+   },
+   "cog_total_p10": 8.0,
+   "cog_total_mean": 14.6
+  },
+  "65-74": {
+   "n": 14575,
+   "immediate_recall_mean": 4.72,
+   "delayed_recall_mean": 3.56,
+   "serial7_mean": 2.21,
+   "orientation_mean": 2.87,
+   "recall10_pct": {
+    "10": 2.0,
+    "25": 3.0,
+    "50": 4.0,
+    "75": 5.0
+   },
+   "cog_total_p10": 7.0,
+   "cog_total_mean": 13.4
+  },
+  "75+": {
+   "n": 6566,
+   "immediate_recall_mean": 4.0,
+   "delayed_recall_mean": 2.99,
+   "serial7_mean": 1.76,
+   "orientation_mean": 2.42,
+   "recall10_pct": {
+    "10": 1.5,
+    "25": 2.0,
+    "50": 3.5,
+    "75": 4.5
+   },
+   "cog_total_p10": 4.0,
+   "cog_total_mean": 11.2
+  }
+ },
+ "n_national": 65914,
+ "ner_states": [
+  "Arunachal Pradesh",
+  "Assam",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Sikkim",
+  "Tripura"
+ ],
+ "national_ner_only": {
+  "45-54": {
+   "n": 3856,
+   "immediate_recall_mean": 5.54,
+   "delayed_recall_mean": 4.45,
+   "serial7_mean": 2.53,
+   "orientation_mean": 3.54,
+   "recall10_pct": {
+    "10": 3.0,
+    "25": 4.0,
+    "50": 5.0,
+    "75": 6.0
+   },
+   "cog_total_p10": 10.0,
+   "cog_total_mean": 16.1
+  },
+  "55-64": {
+   "n": 2762,
+   "immediate_recall_mean": 5.06,
+   "delayed_recall_mean": 3.98,
+   "serial7_mean": 2.23,
+   "orientation_mean": 3.3,
+   "recall10_pct": {
+    "10": 2.5,
+    "25": 3.5,
+    "50": 4.5,
+    "75": 5.5
+   },
+   "cog_total_p10": 8.0,
+   "cog_total_mean": 14.6
+  },
+  "65-74": {
+   "n": 1806,
+   "immediate_recall_mean": 4.71,
+   "delayed_recall_mean": 3.62,
+   "serial7_mean": 1.97,
+   "orientation_mean": 3.05,
+   "recall10_pct": {
+    "10": 2.0,
+    "25": 3.0,
+    "50": 4.0,
+    "75": 5.0
+   },
+   "cog_total_p10": 6.0,
+   "cog_total_mean": 13.4
+  },
+  "75+": {
+   "n": 1011,
+   "immediate_recall_mean": 4.03,
+   "delayed_recall_mean": 3.06,
+   "serial7_mean": 1.54,
+   "orientation_mean": 2.6,
+   "recall10_pct": {
+    "10": 1.5,
+    "25": 2.5,
+    "50": 3.5,
+    "75": 4.5
+   },
+   "cog_total_p10": 5.0,
+   "cog_total_mean": 11.2
+  }
+ },
+ "n_ner": 9435,
+ "states": {
+  "Andaman & Nicobar": {
+   "n": 1084,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 422,
+     "immediate_recall_mean": 5.66,
+     "delayed_recall_mean": 4.24,
+     "serial7_mean": 2.34,
+     "orientation_mean": 3.6,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 3.5,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 15.8
+    },
+    "55-64": {
+     "n": 353,
+     "immediate_recall_mean": 5.05,
+     "delayed_recall_mean": 3.76,
+     "serial7_mean": 2.08,
+     "orientation_mean": 3.34,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.2
+    },
+    "65-74": {
+     "n": 210,
+     "immediate_recall_mean": 4.73,
+     "delayed_recall_mean": 3.43,
+     "serial7_mean": 1.72,
+     "orientation_mean": 3.19,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.1
+    },
+    "75+": {
+     "n": 99,
+     "immediate_recall_mean": 4.0,
+     "delayed_recall_mean": 2.94,
+     "serial7_mean": 1.17,
+     "orientation_mean": 2.4,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.0,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 3.0,
+     "cog_total_mean": 10.5
+    }
+   }
+  },
+  "Andhra Pradesh": {
+   "n": 2376,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 905,
+     "immediate_recall_mean": 5.47,
+     "delayed_recall_mean": 4.62,
+     "serial7_mean": 2.96,
+     "orientation_mean": 3.0,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.0
+    },
+    "55-64": {
+     "n": 765,
+     "immediate_recall_mean": 5.16,
+     "delayed_recall_mean": 4.24,
+     "serial7_mean": 2.44,
+     "orientation_mean": 2.62,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.5
+    },
+    "65-74": {
+     "n": 523,
+     "immediate_recall_mean": 4.79,
+     "delayed_recall_mean": 3.78,
+     "serial7_mean": 2.3,
+     "orientation_mean": 2.44,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.2,
+      "50": 4.0,
+      "75": 5.2
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.3
+    },
+    "75+": {
+     "n": 183,
+     "immediate_recall_mean": 4.42,
+     "delayed_recall_mean": 3.57,
+     "serial7_mean": 1.8,
+     "orientation_mean": 1.94,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.7
+    }
+   }
+  },
+  "Arunachal Pradesh": {
+   "n": 980,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 530,
+     "immediate_recall_mean": 5.73,
+     "delayed_recall_mean": 4.89,
+     "serial7_mean": 1.93,
+     "orientation_mean": 3.5,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.5,
+      "50": 5.5,
+      "75": 6.5
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.1
+    },
+    "55-64": {
+     "n": 239,
+     "immediate_recall_mean": 5.09,
+     "delayed_recall_mean": 4.3,
+     "serial7_mean": 1.49,
+     "orientation_mean": 3.11,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.8,
+     "cog_total_mean": 14.0
+    },
+    "65-74": {
+     "n": 142,
+     "immediate_recall_mean": 4.62,
+     "delayed_recall_mean": 3.63,
+     "serial7_mean": 1.24,
+     "orientation_mean": 2.5,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 5.1,
+     "cog_total_mean": 12.0
+    },
+    "75+": {
+     "n": 69,
+     "immediate_recall_mean": 4.25,
+     "delayed_recall_mean": 3.29,
+     "serial7_mean": 0.75,
+     "orientation_mean": 2.04,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 3.5,
+      "75": 5.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 10.3
+    }
+   }
+  },
+  "Assam": {
+   "n": 1997,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 878,
+     "immediate_recall_mean": 5.7,
+     "delayed_recall_mean": 4.55,
+     "serial7_mean": 2.72,
+     "orientation_mean": 3.28,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 16.3
+    },
+    "55-64": {
+     "n": 569,
+     "immediate_recall_mean": 5.36,
+     "delayed_recall_mean": 4.29,
+     "serial7_mean": 2.38,
+     "orientation_mean": 3.01,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 15.0
+    },
+    "65-74": {
+     "n": 390,
+     "immediate_recall_mean": 4.99,
+     "delayed_recall_mean": 3.87,
+     "serial7_mean": 2.16,
+     "orientation_mean": 2.93,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 14.0
+    },
+    "75+": {
+     "n": 160,
+     "immediate_recall_mean": 4.42,
+     "delayed_recall_mean": 3.37,
+     "serial7_mean": 1.79,
+     "orientation_mean": 2.45,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 12.0
+    }
+   }
+  },
+  "Bihar": {
+   "n": 3257,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 1013,
+     "immediate_recall_mean": 5.68,
+     "delayed_recall_mean": 4.55,
+     "serial7_mean": 2.8,
+     "orientation_mean": 3.28,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.3
+    },
+    "55-64": {
+     "n": 1082,
+     "immediate_recall_mean": 5.23,
+     "delayed_recall_mean": 4.12,
+     "serial7_mean": 2.57,
+     "orientation_mean": 3.1,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 15.0
+    },
+    "65-74": {
+     "n": 840,
+     "immediate_recall_mean": 5.04,
+     "delayed_recall_mean": 3.85,
+     "serial7_mean": 2.51,
+     "orientation_mean": 3.0,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 14.4
+    },
+    "75+": {
+     "n": 322,
+     "immediate_recall_mean": 4.47,
+     "delayed_recall_mean": 3.42,
+     "serial7_mean": 2.16,
+     "orientation_mean": 2.65,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 2.5,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.7
+    }
+   }
+  },
+  "Chandigarh": {
+   "n": 932,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 373,
+     "immediate_recall_mean": 6.47,
+     "delayed_recall_mean": 5.62,
+     "serial7_mean": 3.81,
+     "orientation_mean": 3.75,
+     "recall10_pct": {
+      "10": 4.0,
+      "25": 5.0,
+      "50": 6.0,
+      "75": 7.0
+     },
+     "cog_total_p10": 14.0,
+     "cog_total_mean": 19.7
+    },
+    "55-64": {
+     "n": 297,
+     "immediate_recall_mean": 6.42,
+     "delayed_recall_mean": 5.44,
+     "serial7_mean": 3.7,
+     "orientation_mean": 3.72,
+     "recall10_pct": {
+      "10": 4.0,
+      "25": 4.5,
+      "50": 6.0,
+      "75": 7.0
+     },
+     "cog_total_p10": 14.0,
+     "cog_total_mean": 19.3
+    },
+    "65-74": {
+     "n": 173,
+     "immediate_recall_mean": 6.01,
+     "delayed_recall_mean": 5.04,
+     "serial7_mean": 3.54,
+     "orientation_mean": 3.6,
+     "recall10_pct": {
+      "10": 3.5,
+      "25": 4.5,
+      "50": 5.5,
+      "75": 6.5
+     },
+     "cog_total_p10": 12.0,
+     "cog_total_mean": 18.2
+    },
+    "75+": {
+     "n": 89,
+     "immediate_recall_mean": 5.21,
+     "delayed_recall_mean": 4.27,
+     "serial7_mean": 3.27,
+     "orientation_mean": 3.35,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.1
+    }
+   }
+  },
+  "Chhatisgarh": {
+   "n": 1877,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 791,
+     "immediate_recall_mean": 5.11,
+     "delayed_recall_mean": 4.06,
+     "serial7_mean": 2.31,
+     "orientation_mean": 3.37,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 14.9
+    },
+    "55-64": {
+     "n": 619,
+     "immediate_recall_mean": 4.87,
+     "delayed_recall_mean": 3.88,
+     "serial7_mean": 2.19,
+     "orientation_mean": 3.24,
+     "recall10_pct": {
+      "10": 2.4,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.2
+    },
+    "65-74": {
+     "n": 342,
+     "immediate_recall_mean": 4.49,
+     "delayed_recall_mean": 3.56,
+     "serial7_mean": 1.92,
+     "orientation_mean": 3.01,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.4
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 13.0
+    },
+    "75+": {
+     "n": 125,
+     "immediate_recall_mean": 3.76,
+     "delayed_recall_mean": 3.18,
+     "serial7_mean": 1.56,
+     "orientation_mean": 2.73,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.2
+    }
+   }
+  },
+  "Dadra & Nagar Haveli": {
+   "n": 986,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 397,
+     "immediate_recall_mean": 4.36,
+     "delayed_recall_mean": 3.53,
+     "serial7_mean": 1.93,
+     "orientation_mean": 2.7,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 12.5
+    },
+    "55-64": {
+     "n": 285,
+     "immediate_recall_mean": 3.71,
+     "delayed_recall_mean": 2.98,
+     "serial7_mean": 1.68,
+     "orientation_mean": 2.5,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 2.0,
+      "50": 3.0,
+      "75": 4.5
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.9
+    },
+    "65-74": {
+     "n": 240,
+     "immediate_recall_mean": 3.0,
+     "delayed_recall_mean": 2.45,
+     "serial7_mean": 1.2,
+     "orientation_mean": 2.1,
+     "recall10_pct": {
+      "10": 0.5,
+      "25": 1.4,
+      "50": 2.5,
+      "75": 4.0
+     },
+     "cog_total_p10": 3.0,
+     "cog_total_mean": 8.8
+    },
+    "75+": {
+     "n": 64,
+     "immediate_recall_mean": 2.72,
+     "delayed_recall_mean": 2.2,
+     "serial7_mean": 0.84,
+     "orientation_mean": 1.78,
+     "recall10_pct": {
+      "10": 0.5,
+      "25": 1.0,
+      "50": 2.2,
+      "75": 3.5
+     },
+     "cog_total_p10": 2.0,
+     "cog_total_mean": 7.5
+    }
+   }
+  },
+  "Daman & Diu": {
+   "n": 900,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 332,
+     "immediate_recall_mean": 5.7,
+     "delayed_recall_mean": 4.66,
+     "serial7_mean": 2.33,
+     "orientation_mean": 3.45,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.5
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.1
+    },
+    "55-64": {
+     "n": 270,
+     "immediate_recall_mean": 5.08,
+     "delayed_recall_mean": 4.2,
+     "serial7_mean": 1.94,
+     "orientation_mean": 3.18,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.4
+    },
+    "65-74": {
+     "n": 221,
+     "immediate_recall_mean": 4.63,
+     "delayed_recall_mean": 3.66,
+     "serial7_mean": 1.55,
+     "orientation_mean": 2.91,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.8
+    },
+    "75+": {
+     "n": 77,
+     "immediate_recall_mean": 3.83,
+     "delayed_recall_mean": 3.04,
+     "serial7_mean": 1.17,
+     "orientation_mean": 2.51,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 2.0,
+      "50": 3.0,
+      "75": 4.5
+     },
+     "cog_total_p10": 3.2,
+     "cog_total_mean": 10.5
+    }
+   }
+  },
+  "Delhi": {
+   "n": 1171,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 534,
+     "immediate_recall_mean": 5.69,
+     "delayed_recall_mean": 4.26,
+     "serial7_mean": 3.59,
+     "orientation_mean": 3.83,
+     "recall10_pct": {
+      "10": 3.2,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 12.0,
+     "cog_total_mean": 17.4
+    },
+    "55-64": {
+     "n": 319,
+     "immediate_recall_mean": 5.24,
+     "delayed_recall_mean": 3.88,
+     "serial7_mean": 3.42,
+     "orientation_mean": 3.69,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.2
+    },
+    "65-74": {
+     "n": 227,
+     "immediate_recall_mean": 4.75,
+     "delayed_recall_mean": 3.46,
+     "serial7_mean": 2.97,
+     "orientation_mean": 3.52,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.7
+    },
+    "75+": {
+     "n": 91,
+     "immediate_recall_mean": 3.75,
+     "delayed_recall_mean": 2.7,
+     "serial7_mean": 2.46,
+     "orientation_mean": 3.15,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 1.8,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 3.0,
+     "cog_total_mean": 12.1
+    }
+   }
+  },
+  "Goa": {
+   "n": 1247,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 446,
+     "immediate_recall_mean": 5.55,
+     "delayed_recall_mean": 4.02,
+     "serial7_mean": 2.78,
+     "orientation_mean": 3.66,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.0
+    },
+    "55-64": {
+     "n": 370,
+     "immediate_recall_mean": 5.11,
+     "delayed_recall_mean": 3.59,
+     "serial7_mean": 2.63,
+     "orientation_mean": 3.49,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.8
+    },
+    "65-74": {
+     "n": 297,
+     "immediate_recall_mean": 4.59,
+     "delayed_recall_mean": 2.99,
+     "serial7_mean": 2.06,
+     "orientation_mean": 3.11,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.7
+    },
+    "75+": {
+     "n": 134,
+     "immediate_recall_mean": 3.54,
+     "delayed_recall_mean": 2.2,
+     "serial7_mean": 1.57,
+     "orientation_mean": 2.61,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 1.6,
+      "50": 2.5,
+      "75": 4.0
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 9.9
+    }
+   }
+  },
+  "Gujarat": {
+   "n": 2131,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 783,
+     "immediate_recall_mean": 5.18,
+     "delayed_recall_mean": 4.05,
+     "serial7_mean": 2.2,
+     "orientation_mean": 2.96,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.4
+    },
+    "55-64": {
+     "n": 721,
+     "immediate_recall_mean": 4.63,
+     "delayed_recall_mean": 3.5,
+     "serial7_mean": 1.99,
+     "orientation_mean": 2.76,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.9
+    },
+    "65-74": {
+     "n": 482,
+     "immediate_recall_mean": 4.16,
+     "delayed_recall_mean": 2.93,
+     "serial7_mean": 1.89,
+     "orientation_mean": 2.68,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.7
+    },
+    "75+": {
+     "n": 145,
+     "immediate_recall_mean": 3.3,
+     "delayed_recall_mean": 2.39,
+     "serial7_mean": 1.74,
+     "orientation_mean": 2.33,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 2.0,
+      "50": 2.5,
+      "75": 4.0
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 9.8
+    }
+   }
+  },
+  "Haryana": {
+   "n": 1739,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 652,
+     "immediate_recall_mean": 5.41,
+     "delayed_recall_mean": 4.23,
+     "serial7_mean": 3.25,
+     "orientation_mean": 3.38,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.3
+    },
+    "55-64": {
+     "n": 537,
+     "immediate_recall_mean": 5.0,
+     "delayed_recall_mean": 3.75,
+     "serial7_mean": 2.86,
+     "orientation_mean": 3.06,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.7
+    },
+    "65-74": {
+     "n": 385,
+     "immediate_recall_mean": 4.52,
+     "delayed_recall_mean": 3.47,
+     "serial7_mean": 2.55,
+     "orientation_mean": 2.83,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.4
+    },
+    "75+": {
+     "n": 165,
+     "immediate_recall_mean": 3.66,
+     "delayed_recall_mean": 2.69,
+     "serial7_mean": 1.68,
+     "orientation_mean": 2.25,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 2.0,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.3
+    }
+   }
+  },
+  "Himachal Pradesh": {
+   "n": 1243,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 435,
+     "immediate_recall_mean": 5.46,
+     "delayed_recall_mean": 4.27,
+     "serial7_mean": 2.88,
+     "orientation_mean": 3.49,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.8,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.1
+    },
+    "55-64": {
+     "n": 388,
+     "immediate_recall_mean": 5.16,
+     "delayed_recall_mean": 3.91,
+     "serial7_mean": 2.62,
+     "orientation_mean": 3.43,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 15.1
+    },
+    "65-74": {
+     "n": 264,
+     "immediate_recall_mean": 4.74,
+     "delayed_recall_mean": 3.5,
+     "serial7_mean": 2.61,
+     "orientation_mean": 3.25,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.1
+    },
+    "75+": {
+     "n": 156,
+     "immediate_recall_mean": 3.87,
+     "delayed_recall_mean": 2.8,
+     "serial7_mean": 1.58,
+     "orientation_mean": 2.45,
+     "recall10_pct": {
+      "10": 1.2,
+      "25": 2.0,
+      "50": 3.0,
+      "75": 4.5
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.7
+    }
+   }
+  },
+  "Jammu & Kashmir": {
+   "n": 1467,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 518,
+     "immediate_recall_mean": 5.53,
+     "delayed_recall_mean": 4.34,
+     "serial7_mean": 2.65,
+     "orientation_mean": 3.14,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 15.7
+    },
+    "55-64": {
+     "n": 443,
+     "immediate_recall_mean": 5.17,
+     "delayed_recall_mean": 4.05,
+     "serial7_mean": 2.37,
+     "orientation_mean": 2.86,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.4
+    },
+    "65-74": {
+     "n": 347,
+     "immediate_recall_mean": 4.69,
+     "delayed_recall_mean": 3.69,
+     "serial7_mean": 2.1,
+     "orientation_mean": 2.67,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.1
+    },
+    "75+": {
+     "n": 159,
+     "immediate_recall_mean": 3.64,
+     "delayed_recall_mean": 2.68,
+     "serial7_mean": 1.52,
+     "orientation_mean": 2.05,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.0,
+      "50": 3.0,
+      "75": 4.0
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 9.9
+    }
+   }
+  },
+  "Jharkhand": {
+   "n": 2213,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 743,
+     "immediate_recall_mean": 5.25,
+     "delayed_recall_mean": 3.47,
+     "serial7_mean": 2.73,
+     "orientation_mean": 3.12,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.6
+    },
+    "55-64": {
+     "n": 756,
+     "immediate_recall_mean": 4.76,
+     "delayed_recall_mean": 3.0,
+     "serial7_mean": 2.32,
+     "orientation_mean": 2.91,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.0
+    },
+    "65-74": {
+     "n": 484,
+     "immediate_recall_mean": 4.44,
+     "delayed_recall_mean": 2.81,
+     "serial7_mean": 2.35,
+     "orientation_mean": 2.78,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.4
+    },
+    "75+": {
+     "n": 230,
+     "immediate_recall_mean": 3.75,
+     "delayed_recall_mean": 2.33,
+     "serial7_mean": 1.96,
+     "orientation_mean": 2.34,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.0,
+      "50": 3.0,
+      "75": 4.0
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.4
+    }
+   }
+  },
+  "Karnataka": {
+   "n": 2058,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 784,
+     "immediate_recall_mean": 5.76,
+     "delayed_recall_mean": 4.94,
+     "serial7_mean": 2.87,
+     "orientation_mean": 2.79,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.5,
+      "75": 6.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 16.4
+    },
+    "55-64": {
+     "n": 588,
+     "immediate_recall_mean": 5.19,
+     "delayed_recall_mean": 4.33,
+     "serial7_mean": 2.44,
+     "orientation_mean": 2.51,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.5
+    },
+    "65-74": {
+     "n": 477,
+     "immediate_recall_mean": 4.8,
+     "delayed_recall_mean": 3.87,
+     "serial7_mean": 2.14,
+     "orientation_mean": 2.26,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.1
+    },
+    "75+": {
+     "n": 209,
+     "immediate_recall_mean": 4.06,
+     "delayed_recall_mean": 3.35,
+     "serial7_mean": 2.0,
+     "orientation_mean": 1.99,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 5.0
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.4
+    }
+   }
+  },
+  "Kerala": {
+   "n": 2266,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 746,
+     "immediate_recall_mean": 5.93,
+     "delayed_recall_mean": 4.64,
+     "serial7_mean": 3.25,
+     "orientation_mean": 3.72,
+     "recall10_pct": {
+      "10": 3.2,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.5
+     },
+     "cog_total_p10": 12.0,
+     "cog_total_mean": 17.5
+    },
+    "55-64": {
+     "n": 685,
+     "immediate_recall_mean": 5.35,
+     "delayed_recall_mean": 3.94,
+     "serial7_mean": 3.05,
+     "orientation_mean": 3.61,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 15.9
+    },
+    "65-74": {
+     "n": 550,
+     "immediate_recall_mean": 4.87,
+     "delayed_recall_mean": 3.41,
+     "serial7_mean": 2.71,
+     "orientation_mean": 3.33,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.3
+    },
+    "75+": {
+     "n": 285,
+     "immediate_recall_mean": 3.66,
+     "delayed_recall_mean": 2.53,
+     "serial7_mean": 2.15,
+     "orientation_mean": 2.61,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 2.0,
+      "50": 3.0,
+      "75": 4.0
+     },
+     "cog_total_p10": 3.4,
+     "cog_total_mean": 11.0
+    }
+   }
+  },
+  "Lakshadweep": {
+   "n": 1053,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 402,
+     "immediate_recall_mean": 5.46,
+     "delayed_recall_mean": 4.44,
+     "serial7_mean": 2.65,
+     "orientation_mean": 3.57,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.1
+    },
+    "55-64": {
+     "n": 347,
+     "immediate_recall_mean": 5.01,
+     "delayed_recall_mean": 3.91,
+     "serial7_mean": 2.35,
+     "orientation_mean": 3.28,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 14.5
+    },
+    "65-74": {
+     "n": 226,
+     "immediate_recall_mean": 4.38,
+     "delayed_recall_mean": 3.23,
+     "serial7_mean": 1.89,
+     "orientation_mean": 2.85,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 12.4
+    },
+    "75+": {
+     "n": 78,
+     "immediate_recall_mean": 3.18,
+     "delayed_recall_mean": 2.35,
+     "serial7_mean": 1.15,
+     "orientation_mean": 2.01,
+     "recall10_pct": {
+      "10": 0.9,
+      "25": 1.5,
+      "50": 2.5,
+      "75": 3.5
+     },
+     "cog_total_p10": 3.0,
+     "cog_total_mean": 8.7
+    }
+   }
+  },
+  "Madhya Pradesh": {
+   "n": 2693,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 1000,
+     "immediate_recall_mean": 5.76,
+     "delayed_recall_mean": 4.79,
+     "serial7_mean": 2.44,
+     "orientation_mean": 3.26,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.5,
+      "75": 6.5
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.2
+    },
+    "55-64": {
+     "n": 820,
+     "immediate_recall_mean": 5.51,
+     "delayed_recall_mean": 4.71,
+     "serial7_mean": 2.38,
+     "orientation_mean": 3.11,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 15.7
+    },
+    "65-74": {
+     "n": 550,
+     "immediate_recall_mean": 5.09,
+     "delayed_recall_mean": 4.2,
+     "serial7_mean": 2.0,
+     "orientation_mean": 2.84,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 7.9,
+     "cog_total_mean": 14.1
+    },
+    "75+": {
+     "n": 323,
+     "immediate_recall_mean": 4.34,
+     "delayed_recall_mean": 3.68,
+     "serial7_mean": 1.48,
+     "orientation_mean": 2.35,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 4.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.9
+    }
+   }
+  },
+  "Maharashtra": {
+   "n": 3568,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 1274,
+     "immediate_recall_mean": 5.54,
+     "delayed_recall_mean": 4.27,
+     "serial7_mean": 2.5,
+     "orientation_mean": 3.31,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 3.6,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 15.6
+    },
+    "55-64": {
+     "n": 1039,
+     "immediate_recall_mean": 5.21,
+     "delayed_recall_mean": 3.86,
+     "serial7_mean": 2.28,
+     "orientation_mean": 3.05,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.4
+    },
+    "65-74": {
+     "n": 906,
+     "immediate_recall_mean": 4.66,
+     "delayed_recall_mean": 3.31,
+     "serial7_mean": 2.01,
+     "orientation_mean": 2.76,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 12.7
+    },
+    "75+": {
+     "n": 349,
+     "immediate_recall_mean": 3.99,
+     "delayed_recall_mean": 2.87,
+     "serial7_mean": 1.73,
+     "orientation_mean": 2.23,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.0,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.8
+    }
+   }
+  },
+  "Manipur": {
+   "n": 1233,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 457,
+     "immediate_recall_mean": 5.76,
+     "delayed_recall_mean": 4.72,
+     "serial7_mean": 3.13,
+     "orientation_mean": 3.64,
+     "recall10_pct": {
+      "10": 3.3,
+      "25": 4.0,
+      "50": 5.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 12.0,
+     "cog_total_mean": 17.2
+    },
+    "55-64": {
+     "n": 353,
+     "immediate_recall_mean": 5.4,
+     "delayed_recall_mean": 4.34,
+     "serial7_mean": 2.88,
+     "orientation_mean": 3.5,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 11.0,
+     "cog_total_mean": 16.1
+    },
+    "65-74": {
+     "n": 285,
+     "immediate_recall_mean": 5.04,
+     "delayed_recall_mean": 3.83,
+     "serial7_mean": 2.32,
+     "orientation_mean": 3.22,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.4
+    },
+    "75+": {
+     "n": 138,
+     "immediate_recall_mean": 4.35,
+     "delayed_recall_mean": 3.31,
+     "serial7_mean": 2.15,
+     "orientation_mean": 2.91,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 5.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.7
+    }
+   }
+  },
+  "Meghalaya": {
+   "n": 881,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 336,
+     "immediate_recall_mean": 5.62,
+     "delayed_recall_mean": 4.85,
+     "serial7_mean": 2.78,
+     "orientation_mean": 3.75,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.5
+     },
+     "cog_total_p10": 11.0,
+     "cog_total_mean": 17.0
+    },
+    "55-64": {
+     "n": 268,
+     "immediate_recall_mean": 5.2,
+     "delayed_recall_mean": 4.47,
+     "serial7_mean": 2.58,
+     "orientation_mean": 3.62,
+     "recall10_pct": {
+      "10": 2.9,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 6.1
+     },
+     "cog_total_p10": 9.7,
+     "cog_total_mean": 15.9
+    },
+    "65-74": {
+     "n": 169,
+     "immediate_recall_mean": 5.12,
+     "delayed_recall_mean": 4.38,
+     "serial7_mean": 2.4,
+     "orientation_mean": 3.27,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 6.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 15.2
+    },
+    "75+": {
+     "n": 108,
+     "immediate_recall_mean": 4.34,
+     "delayed_recall_mean": 3.71,
+     "serial7_mean": 1.72,
+     "orientation_mean": 2.62,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 2.5,
+      "50": 3.8,
+      "75": 5.5
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 12.4
+    }
+   }
+  },
+  "Mizoram": {
+   "n": 1084,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 386,
+     "immediate_recall_mean": 5.7,
+     "delayed_recall_mean": 4.12,
+     "serial7_mean": 2.66,
+     "orientation_mean": 3.8,
+     "recall10_pct": {
+      "10": 3.5,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 5.9
+     },
+     "cog_total_p10": 11.0,
+     "cog_total_mean": 16.3
+    },
+    "55-64": {
+     "n": 364,
+     "immediate_recall_mean": 4.99,
+     "delayed_recall_mean": 3.37,
+     "serial7_mean": 2.34,
+     "orientation_mean": 3.74,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 3.5,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 14.4
+    },
+    "65-74": {
+     "n": 218,
+     "immediate_recall_mean": 4.74,
+     "delayed_recall_mean": 3.23,
+     "serial7_mean": 2.01,
+     "orientation_mean": 3.55,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 4.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 13.5
+    },
+    "75+": {
+     "n": 116,
+     "immediate_recall_mean": 3.93,
+     "delayed_recall_mean": 2.45,
+     "serial7_mean": 1.5,
+     "orientation_mean": 3.15,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.0,
+      "75": 4.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 11.0
+    }
+   }
+  },
+  "Nagaland": {
+   "n": 1184,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 420,
+     "immediate_recall_mean": 5.0,
+     "delayed_recall_mean": 3.82,
+     "serial7_mean": 2.47,
+     "orientation_mean": 3.71,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.9,
+     "cog_total_mean": 15.0
+    },
+    "55-64": {
+     "n": 328,
+     "immediate_recall_mean": 4.87,
+     "delayed_recall_mean": 3.69,
+     "serial7_mean": 2.19,
+     "orientation_mean": 3.43,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 14.2
+    },
+    "65-74": {
+     "n": 252,
+     "immediate_recall_mean": 4.24,
+     "delayed_recall_mean": 3.07,
+     "serial7_mean": 1.87,
+     "orientation_mean": 3.06,
+     "recall10_pct": {
+      "10": 0.0,
+      "25": 2.5,
+      "50": 3.8,
+      "75": 5.0
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 12.2
+    },
+    "75+": {
+     "n": 184,
+     "immediate_recall_mean": 3.43,
+     "delayed_recall_mean": 2.57,
+     "serial7_mean": 1.38,
+     "orientation_mean": 2.49,
+     "recall10_pct": {
+      "10": 0.0,
+      "25": 1.5,
+      "50": 3.0,
+      "75": 4.5
+     },
+     "cog_total_p10": 1.0,
+     "cog_total_mean": 9.9
+    }
+   }
+  },
+  "Odisha": {
+   "n": 2597,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 985,
+     "immediate_recall_mean": 5.24,
+     "delayed_recall_mean": 3.87,
+     "serial7_mean": 2.2,
+     "orientation_mean": 2.92,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.2
+    },
+    "55-64": {
+     "n": 810,
+     "immediate_recall_mean": 4.76,
+     "delayed_recall_mean": 3.33,
+     "serial7_mean": 1.92,
+     "orientation_mean": 2.67,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.7
+    },
+    "65-74": {
+     "n": 533,
+     "immediate_recall_mean": 4.3,
+     "delayed_recall_mean": 2.91,
+     "serial7_mean": 1.69,
+     "orientation_mean": 2.43,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.3
+    },
+    "75+": {
+     "n": 269,
+     "immediate_recall_mean": 3.57,
+     "delayed_recall_mean": 2.35,
+     "serial7_mean": 1.38,
+     "orientation_mean": 2.14,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 1.5,
+      "50": 2.5,
+      "75": 4.0
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 9.4
+    }
+   }
+  },
+  "Puducherry": {
+   "n": 1272,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 424,
+     "immediate_recall_mean": 6.79,
+     "delayed_recall_mean": 5.79,
+     "serial7_mean": 3.49,
+     "orientation_mean": 3.61,
+     "recall10_pct": {
+      "10": 3.5,
+      "25": 5.0,
+      "50": 6.5,
+      "75": 7.5
+     },
+     "cog_total_p10": 13.0,
+     "cog_total_mean": 19.7
+    },
+    "55-64": {
+     "n": 419,
+     "immediate_recall_mean": 6.37,
+     "delayed_recall_mean": 5.36,
+     "serial7_mean": 3.37,
+     "orientation_mean": 3.55,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.5,
+      "50": 6.0,
+      "75": 7.0
+     },
+     "cog_total_p10": 12.0,
+     "cog_total_mean": 18.6
+    },
+    "65-74": {
+     "n": 300,
+     "immediate_recall_mean": 5.65,
+     "delayed_recall_mean": 4.52,
+     "serial7_mean": 3.15,
+     "orientation_mean": 3.32,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 5.0,
+      "75": 6.5
+     },
+     "cog_total_p10": 9.9,
+     "cog_total_mean": 16.6
+    },
+    "75+": {
+     "n": 129,
+     "immediate_recall_mean": 4.84,
+     "delayed_recall_mean": 3.67,
+     "serial7_mean": 2.43,
+     "orientation_mean": 2.69,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 2.5,
+      "50": 4.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 13.6
+    }
+   }
+  },
+  "Punjab": {
+   "n": 1960,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 695,
+     "immediate_recall_mean": 5.56,
+     "delayed_recall_mean": 4.43,
+     "serial7_mean": 2.96,
+     "orientation_mean": 3.43,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 11.0,
+     "cog_total_mean": 16.4
+    },
+    "55-64": {
+     "n": 565,
+     "immediate_recall_mean": 5.34,
+     "delayed_recall_mean": 4.21,
+     "serial7_mean": 2.87,
+     "orientation_mean": 3.33,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 15.7
+    },
+    "65-74": {
+     "n": 499,
+     "immediate_recall_mean": 4.79,
+     "delayed_recall_mean": 3.71,
+     "serial7_mean": 2.6,
+     "orientation_mean": 3.02,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.1
+    },
+    "75+": {
+     "n": 201,
+     "immediate_recall_mean": 4.2,
+     "delayed_recall_mean": 3.13,
+     "serial7_mean": 2.03,
+     "orientation_mean": 2.58,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 11.9
+    }
+   }
+  },
+  "Rajasthan": {
+   "n": 2121,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 712,
+     "immediate_recall_mean": 5.2,
+     "delayed_recall_mean": 3.9,
+     "serial7_mean": 2.43,
+     "orientation_mean": 3.16,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 14.7
+    },
+    "55-64": {
+     "n": 708,
+     "immediate_recall_mean": 4.86,
+     "delayed_recall_mean": 3.55,
+     "serial7_mean": 2.25,
+     "orientation_mean": 3.02,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 13.7
+    },
+    "65-74": {
+     "n": 447,
+     "immediate_recall_mean": 4.41,
+     "delayed_recall_mean": 3.14,
+     "serial7_mean": 2.01,
+     "orientation_mean": 2.84,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 12.4
+    },
+    "75+": {
+     "n": 254,
+     "immediate_recall_mean": 3.73,
+     "delayed_recall_mean": 2.61,
+     "serial7_mean": 1.46,
+     "orientation_mean": 2.33,
+     "recall10_pct": {
+      "10": 1.0,
+      "25": 2.0,
+      "50": 3.0,
+      "75": 4.0
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.1
+    }
+   }
+  },
+  "Sikkim": {
+   "n": 1033,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 441,
+     "immediate_recall_mean": 5.52,
+     "delayed_recall_mean": 4.63,
+     "serial7_mean": 2.28,
+     "orientation_mean": 3.72,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 16.2
+    },
+    "55-64": {
+     "n": 295,
+     "immediate_recall_mean": 4.99,
+     "delayed_recall_mean": 4.16,
+     "serial7_mean": 1.82,
+     "orientation_mean": 3.27,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.2
+    },
+    "65-74": {
+     "n": 168,
+     "immediate_recall_mean": 4.65,
+     "delayed_recall_mean": 3.97,
+     "serial7_mean": 1.6,
+     "orientation_mean": 2.91,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 13.1
+    },
+    "75+": {
+     "n": 129,
+     "immediate_recall_mean": 3.95,
+     "delayed_recall_mean": 3.29,
+     "serial7_mean": 1.16,
+     "orientation_mean": 2.54,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.9
+    }
+   }
+  },
+  "Tamil Nadu": {
+   "n": 3176,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 1172,
+     "immediate_recall_mean": 6.26,
+     "delayed_recall_mean": 5.48,
+     "serial7_mean": 3.28,
+     "orientation_mean": 3.66,
+     "recall10_pct": {
+      "10": 3.5,
+      "25": 4.5,
+      "50": 6.0,
+      "75": 7.0
+     },
+     "cog_total_p10": 12.0,
+     "cog_total_mean": 18.7
+    },
+    "55-64": {
+     "n": 967,
+     "immediate_recall_mean": 5.72,
+     "delayed_recall_mean": 4.85,
+     "serial7_mean": 3.1,
+     "orientation_mean": 3.57,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.5
+     },
+     "cog_total_p10": 11.0,
+     "cog_total_mean": 17.3
+    },
+    "65-74": {
+     "n": 713,
+     "immediate_recall_mean": 5.14,
+     "delayed_recall_mean": 4.39,
+     "serial7_mean": 2.61,
+     "orientation_mean": 3.29,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 6.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 15.4
+    },
+    "75+": {
+     "n": 324,
+     "immediate_recall_mean": 4.48,
+     "delayed_recall_mean": 3.77,
+     "serial7_mean": 2.14,
+     "orientation_mean": 2.86,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 13.2
+    }
+   }
+  },
+  "Telangana": {
+   "n": 2243,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 832,
+     "immediate_recall_mean": 5.55,
+     "delayed_recall_mean": 4.55,
+     "serial7_mean": 2.52,
+     "orientation_mean": 2.74,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.1
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 15.4
+    },
+    "55-64": {
+     "n": 642,
+     "immediate_recall_mean": 5.13,
+     "delayed_recall_mean": 4.07,
+     "serial7_mean": 2.17,
+     "orientation_mean": 2.3,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.7
+    },
+    "65-74": {
+     "n": 551,
+     "immediate_recall_mean": 4.85,
+     "delayed_recall_mean": 3.77,
+     "serial7_mean": 1.97,
+     "orientation_mean": 2.07,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 12.7
+    },
+    "75+": {
+     "n": 218,
+     "immediate_recall_mean": 3.96,
+     "delayed_recall_mean": 2.95,
+     "serial7_mean": 1.53,
+     "orientation_mean": 1.58,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 4.0,
+     "cog_total_mean": 10.0
+    }
+   }
+  },
+  "Tripura": {
+   "n": 1043,
+   "ner": true,
+   "bands": {
+    "45-54": {
+     "n": 408,
+     "immediate_recall_mean": 5.08,
+     "delayed_recall_mean": 3.84,
+     "serial7_mean": 2.23,
+     "orientation_mean": 3.26,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.4
+    },
+    "55-64": {
+     "n": 346,
+     "immediate_recall_mean": 4.41,
+     "delayed_recall_mean": 3.3,
+     "serial7_mean": 1.81,
+     "orientation_mean": 2.87,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 4.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 12.4
+    },
+    "65-74": {
+     "n": 182,
+     "immediate_recall_mean": 3.98,
+     "delayed_recall_mean": 2.94,
+     "serial7_mean": 1.63,
+     "orientation_mean": 2.74,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 11.3
+    },
+    "75+": {
+     "n": 107,
+     "immediate_recall_mean": 3.83,
+     "delayed_recall_mean": 2.74,
+     "serial7_mean": 1.47,
+     "orientation_mean": 2.48,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.0,
+      "75": 4.0
+     },
+     "cog_total_p10": 6.0,
+     "cog_total_mean": 10.5
+    }
+   }
+  },
+  "Uttar Pradesh": {
+   "n": 4203,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 1445,
+     "immediate_recall_mean": 5.1,
+     "delayed_recall_mean": 3.98,
+     "serial7_mean": 2.57,
+     "orientation_mean": 3.11,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 14.8
+    },
+    "55-64": {
+     "n": 1316,
+     "immediate_recall_mean": 4.79,
+     "delayed_recall_mean": 3.64,
+     "serial7_mean": 2.37,
+     "orientation_mean": 2.99,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 13.8
+    },
+    "65-74": {
+     "n": 1021,
+     "immediate_recall_mean": 4.58,
+     "delayed_recall_mean": 3.44,
+     "serial7_mean": 2.2,
+     "orientation_mean": 2.79,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.0
+    },
+    "75+": {
+     "n": 421,
+     "immediate_recall_mean": 3.97,
+     "delayed_recall_mean": 2.95,
+     "serial7_mean": 1.82,
+     "orientation_mean": 2.39,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.1
+    }
+   }
+  },
+  "Uttarakhand": {
+   "n": 1258,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 445,
+     "immediate_recall_mean": 5.27,
+     "delayed_recall_mean": 4.2,
+     "serial7_mean": 2.76,
+     "orientation_mean": 3.45,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 15.7
+    },
+    "55-64": {
+     "n": 417,
+     "immediate_recall_mean": 4.84,
+     "delayed_recall_mean": 3.69,
+     "serial7_mean": 2.49,
+     "orientation_mean": 3.25,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 9.0,
+     "cog_total_mean": 14.3
+    },
+    "65-74": {
+     "n": 303,
+     "immediate_recall_mean": 4.67,
+     "delayed_recall_mean": 3.41,
+     "serial7_mean": 2.12,
+     "orientation_mean": 3.02,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.0
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.2
+    },
+    "75+": {
+     "n": 93,
+     "immediate_recall_mean": 4.1,
+     "delayed_recall_mean": 3.05,
+     "serial7_mean": 1.99,
+     "orientation_mean": 2.62,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 5.2,
+     "cog_total_mean": 11.8
+    }
+   }
+  },
+  "West Bengal": {
+   "n": 3388,
+   "ner": false,
+   "bands": {
+    "45-54": {
+     "n": 1333,
+     "immediate_recall_mean": 5.62,
+     "delayed_recall_mean": 4.17,
+     "serial7_mean": 2.85,
+     "orientation_mean": 3.28,
+     "recall10_pct": {
+      "10": 3.0,
+      "25": 4.0,
+      "50": 5.0,
+      "75": 6.0
+     },
+     "cog_total_p10": 10.0,
+     "cog_total_mean": 15.9
+    },
+    "55-64": {
+     "n": 1034,
+     "immediate_recall_mean": 5.25,
+     "delayed_recall_mean": 3.79,
+     "serial7_mean": 2.53,
+     "orientation_mean": 3.07,
+     "recall10_pct": {
+      "10": 2.5,
+      "25": 3.5,
+      "50": 4.5,
+      "75": 5.5
+     },
+     "cog_total_p10": 8.0,
+     "cog_total_mean": 14.6
+    },
+    "65-74": {
+     "n": 658,
+     "immediate_recall_mean": 4.91,
+     "delayed_recall_mean": 3.56,
+     "serial7_mean": 2.5,
+     "orientation_mean": 2.97,
+     "recall10_pct": {
+      "10": 2.0,
+      "25": 3.0,
+      "50": 4.0,
+      "75": 5.5
+     },
+     "cog_total_p10": 7.0,
+     "cog_total_mean": 13.9
+    },
+    "75+": {
+     "n": 363,
+     "immediate_recall_mean": 4.19,
+     "delayed_recall_mean": 2.86,
+     "serial7_mean": 1.84,
+     "orientation_mean": 2.42,
+     "recall10_pct": {
+      "10": 1.5,
+      "25": 2.5,
+      "50": 3.5,
+      "75": 4.5
+     },
+     "cog_total_p10": 5.0,
+     "cog_total_mean": 11.3
+    }
+   }
+  }
+ },
+ "state_list": [
+  "Andaman & Nicobar",
+  "Andhra Pradesh",
+  "Arunachal Pradesh",
+  "Assam",
+  "Bihar",
+  "Chandigarh",
+  "Chhatisgarh",
+  "Dadra & Nagar Haveli",
+  "Daman & Diu",
+  "Delhi",
+  "Goa",
+  "Gujarat",
+  "Haryana",
+  "Himachal Pradesh",
+  "Jammu & Kashmir",
+  "Jharkhand",
+  "Karnataka",
+  "Kerala",
+  "Lakshadweep",
+  "Madhya Pradesh",
+  "Maharashtra",
+  "Manipur",
+  "Meghalaya",
+  "Mizoram",
+  "Nagaland",
+  "Odisha",
+  "Puducherry",
+  "Punjab",
+  "Rajasthan",
+  "Sikkim",
+  "Tamil Nadu",
+  "Telangana",
+  "Tripura",
+  "Uttar Pradesh",
+  "Uttarakhand",
+  "West Bengal"
+ ]
+}

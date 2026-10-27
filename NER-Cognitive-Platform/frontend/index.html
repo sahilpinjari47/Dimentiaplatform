@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MemCare+ | Better Memory, Happier Lives</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="shell">
+  <aside id="sidebar">
+    <div id="brand"><span id="brandLogo">🧠</span><div><b>MemCare<span class="plus">+</span></b><small data-i18n="tagline">For a Brighter Tomorrow</small></div></div>
+    <nav id="nav">
+      <button data-tab="home" class="on"><span>🏠</span><em data-i18n="home">Home</em></button>
+      <button data-tab="assess"><span>📋</span><em data-i18n="assess">Assessment</em></button>
+      <button data-tab="games"><span>🎮</span><em data-i18n="games">Cognitive Games</em></button>
+      <button data-tab="support"><span>🔔</span><em data-i18n="support">Memory Assistant</em></button>
+      <button data-tab="progress"><span>📈</span><em data-i18n="progress">Progress</em></button>
+      <button data-tab="care"><span>📄</span><em data-i18n="reports">Reports</em></button>
+      <button data-tab="resources"><span>📚</span><em data-i18n="resources">Resources</em></button>
+      <button data-tab="about"><span>ℹ️</span><em data-i18n="about">About</em></button>
+      <button data-tab="data"><span>📊</span><em data-i18n="data">Data &amp; Model</em></button>
+    </nav>
+    <div id="sideCard"><span>💚</span><b data-i18n="sideTitle">Healthy Minds, Happier Lives</b></div>
+  </aside>
+
+  <div id="mainWrap">
+    <header id="topbar">
+      <div id="searchWrap"><span>🔎</span><input id="search" placeholder="Search games, tips, or resources…"></div>
+      <div id="topRight">
+        <select id="lang" aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option><option value="as">অসমীয়া</option></select>
+        <button id="bell" title="Reminders">🔔<span id="bellDot" hidden></span></button>
+        <div id="who"><span id="whoAvatar">🙂</span><div><b id="whoName">Guest</b><small data-i18n="whoSub">Take care, stay active!</small></div></div>
+      </div>
+    </header>
+    <div id="banner" hidden></div>
+
+    <main>
+      <section id="home" class="on">
+        <div class="homeGrid">
+          <div class="colMain">
+            <div class="card hero" id="heroCard"></div>
+            <div class="card" id="userMgr"></div>
+            <div class="featureGrid" id="featureGrid"></div>
+            <div class="twoCol">
+              <div class="card" id="overviewCard"><h2 data-i18n="overview">Your Cognitive Health Overview</h2><div id="overviewBody"></div></div>
+              <div class="card" id="activityCard"><h2 data-i18n="recent">Recent Activity</h2><ul id="activityList"></ul></div>
+            </div>
+          </div>
+          <div class="colSide">
+            <div class="card quoteCard" id="quoteCard"></div>
+            <div class="card" id="tipCard"></div>
+            <div class="card" id="quickCard"></div>
+            <div class="card emergencyCard" id="emergencyCard"></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="assess">
+        <div class="card">
+          <h2>Baseline Cognitive Assessment</h2>
+          <p>Four short tests: word recall, digit span, reaction time and pattern recognition. Caregiver: tick anything that applies.</p>
+          <label><input type="checkbox" id="fMem"> Often forgets recent events</label>
+          <label><input type="checkbox" id="fConf"> Gets confused</label>
+          <label><input type="checkbox" id="fDis"> Loses track of time/place</label>
+          <label><input type="checkbox" id="fTask"> Difficulty completing daily tasks</label>
+          <button class="big" id="startAssess">▶ Start Assessment</button>
+        </div>
+        <div class="card" id="stageA" hidden></div>
+      </section>
+
+      <section id="games">
+        <div class="card"><h2>Cognitive Games</h2>
+          <label>Difficulty:
+            <select id="diffSel"><option value="auto">Auto (AI adaptive)</option><option value="easy">easy</option><option value="medium">medium</option><option value="hard">hard (unlocks after 3 sessions &gt;85%)</option></select>
+          </label>
+          <div class="gamegrid" id="gameGrid"></div>
+        </div>
+        <div class="card" id="stageG" hidden></div>
+      </section>
+
+      <section id="support">
+        <div class="card"><h2>⏰ Smart Reminders</h2>
+          <div class="row"><input id="rText" placeholder="e.g. Take blood pressure tablet">
+            <input id="rTime" type="time" value="09:00">
+            <select id="rCat"><option>Medicine</option><option>Appointment</option><option>Routine</option></select>
+            <button id="rAdd">Add</button></div>
+          <ul id="rList"></ul>
+          <button id="rSpeak">🔊 Read aloud</button>
+        </div>
+        <div class="card"><h2>👪 Family &amp; People</h2>
+          <div class="row"><input id="pName" placeholder="Name (e.g. Ravi - Son)"><input id="pFile" type="file" accept="image/*"><button id="pAdd">Add</button></div>
+          <div class="people" id="pList"></div><small>Tap a photo to hear the name. Photos stay in this browser only.</small>
+        </div>
+        <div class="card"><h2>🗓 Daily Activity Guide</h2><ul id="guide"></ul><button id="gSpeak">🔊 Read aloud</button></div>
+      </section>
+
+      <section id="progress">
+        <div class="card" id="progCard">Loading…</div>
+      </section>
+
+      <section id="care">
+        <div class="card" id="dash">Loading…</div>
+      </section>
+
+      <section id="resources">
+        <div class="card" id="resCard"></div>
+      </section>
+
+      <section id="about">
+        <div class="card" id="aboutCard"></div>
+      </section>
+
+      <section id="data">
+        <div class="card" id="dataCard">Loading dataset and training model…</div>
+      </section>
+    </main>
+    <footer>MemCare+ · Screening/training aid only — not a medical diagnosis. Consult a doctor for health decisions.</footer>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
