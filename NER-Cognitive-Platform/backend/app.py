@@ -437,9 +437,5 @@ if __name__ == "__main__":
         ml.get()
     except Exception as e:
         logging.exception("Model init failed"); print("WARNING: model init failed:", e)
-    port = free_port(int(os.environ.get("PORT", 5000)))
-    url = f"http://localhost:{port}"
-    print(f"\n  READY  ->  open  {url}   (press Ctrl+C to stop)\n")
-    if not os.environ.get("NO_BROWSER"):
-        threading.Timer(1.2, lambda: webbrowser.open(url)).start()
-    app.run(host="127.0.0.1", port=port, debug=False)
+    port = int(os.environ.get("PORT", 10000))
+app.run(host="0.0.0.0", port=port, debug=False)
