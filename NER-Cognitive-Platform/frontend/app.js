@@ -24,7 +24,8 @@ async function api(p, body, method) {
 }
 async function api0(p, body, method) {
   const o = body !== undefined || method ? { method: method || 'POST', headers: { 'Content-Type': 'application/json' }, body: body !== undefined ? JSON.stringify(body) : undefined } : undefined;
-  const r = await fetch('/api' + p, o); const j = await r.json();
+  const r = await fetch('https://onrender.com' + p, o);
+
   if (!r.ok) { toast(j.error || 'Request failed'); throw new Error(j.error); }
   return j;
 }
