@@ -25,6 +25,7 @@ async function api(p, body, method) {
 async function api0(p, body, method) {
   const o = body !== undefined || method ? { method: method || 'POST', headers: { 'Content-Type': 'application/json' }, body: body !== undefined ? JSON.stringify(body) : undefined } : undefined;
   const r = await fetch('https://dimentiaplatform.onrender.com/api' + p, o);
+  const j = await r.json();
 
   if (!r.ok) { toast(j.error || 'Request failed'); throw new Error(j.error); }
   return j;
