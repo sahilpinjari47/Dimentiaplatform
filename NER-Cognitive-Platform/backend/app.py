@@ -10,6 +10,20 @@ import sequence_model as sequence_model
 BASE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(BASE, "app.db")
 app = Flask(__name__, static_folder=os.path.join(BASE, "..", "frontend"), static_url_path="")
+
+# YAHAN CORS CODE ADD KARO
+@app.after_request
+def add_cors_headers(response):
+    origin = request.headers.get("Origin")
+
+    if origin == "https://dimentiaplatform-frontend.vercel.app":
+        response.headers["Access-Control-Allow-Origin"] = origin
+        response.headers["Vary"] = "Origin"
+        response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
+        response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
+
+    return response
+
 os.makedirs(os.path.join(BASE, "..", "logs"), exist_ok=True)
 logging.basicConfig(filename=os.path.join(BASE, "..", "logs", "app.log"), level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(message)s")
