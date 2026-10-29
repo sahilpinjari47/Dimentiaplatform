@@ -4,7 +4,7 @@ import numpy as np
 from sequence_data import read_sessions, build_sequences, latest_window, data_readiness, FEATURE_COLUMNS, DEFAULT_WINDOW
 BASE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(BASE)
-DB_PATH = os.path.join(BASE, "app.db")
+DB_PATH = os.path.abspath(os.environ.get("DATABASE_PATH", os.path.join(BASE, "app.db")))
 MODEL_PATH = os.path.join(ROOT, "data", "model", "sequence_model.keras")
 METRICS_PATH = os.path.join(ROOT, "data", "model", "sequence_metrics.json")
 _lock = threading.Lock()

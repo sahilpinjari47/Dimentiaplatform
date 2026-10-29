@@ -23,10 +23,12 @@ async function api(p, body, method) {
   catch (e) { toast('Cannot reach the backend. Is the server window still running?'); throw e; }
 }
 async function api0(p, body, method) {
-  const o = body !== undefined || method ? { method: method || 'POST', headers: { 'Content-Type': 'application/json' }, body: body !== undefined ? JSON.stringify(body) : undefined } : undefined;
-  const r = await fetch('https://dimentiaplatform.onrender.com/api' + p, o);
-  const j = await r.json();
-
+  const headers = {};
+  if (body !== undefined || method) headers['Content-Type'] = 'application/json';
+  if (localStorage.authToken) headers['Authorization'] = 'Bearer ' + localStorage.authToken;
+  const o = { headers, ...(body !== undefined || method ? { method: method || 'POST', body: body !== undefined ? JSON.stringify(body) : undefined } : {}) };
+  const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api' : 'https://dimentiaplatform.onrender.com/api';
+  const r = await fetch(apiBase + p, o); const j = await r.json();
   if (!r.ok) { toast(j.error || 'Request failed'); throw new Error(j.error); }
   return j;
 }
@@ -87,8 +89,9 @@ async function renderHome() {
       <p>Cognitive assessment, engaging games and smart assistance for a healthier tomorrow — for every state in India.</p>
       <div class="row"><input id="uName" placeholder="Name"><input id="uAge" type="number" placeholder="Age" value="68" style="max-width:100px"></div>
       <div class="row"><select id="uReg">${STATES.map(s => `<option ${s === 'Assam' ? 'selected' : ''}>${s}</option>`).join('')}</select></div>
-      <button class="big" id="uGo">Get Started →</button></div>
+      <button class="big" id="uGo">Create My Profile →</button>${localStorage.authRole === 'admin' ? '<button id="accountSettings" style="background:#475569;border-color:#475569;margin-left:8px">Account Settings</button>' : ''}<button id="logoutBtn" style="background:#64748b;border-color:#64748b;margin-left:8px">Log out</button></div>
       <div class="hillus">🧓👵<div class="bubble">A healthier mind for a happier you!</div></div>`;
+    if ($('#accountSettings')) $('#accountSettings').onclick = openAccountSettings; $('#logoutBtn').onclick = logoutAccount;
     $('#uGo').onclick = async () => {
       const btn = $('#uGo'); const name = $('#uName').value.trim();
       let err = $('#uErr'); if (!err) { err = document.createElement('p'); err.id = 'uErr'; err.style.color = '#dc2626'; err.style.fontWeight = '700'; btn.insertAdjacentElement('afterend', err); }
@@ -113,11 +116,13 @@ async function renderHome() {
   $('#heroCard').innerHTML = `<div class="htxt"><h1>Welcome back,<br>${user.name}!</h1>
     <p>${user.baseline == null ? "Let's start with your baseline assessment." : `Your cognitive level: <b>${user.level}</b>. Keep up the daily games!`}</p>
     <button class="big" id="uGo">${user.baseline == null ? 'Start Assessment →' : "Play Today's Games →"}</button>
-    <button id="uOut" style="background:#64748b;border-color:#64748b;margin-left:8px">+ Add new user</button></div>
+    ${localStorage.authRole === 'admin' ? '<button id="uOut" style="background:#64748b;border-color:#64748b;margin-left:8px">+ Add new profile</button><button id="accountSettings" style="background:#475569;border-color:#475569;margin-left:8px">Account Settings</button>' : ''}<button id="logoutBtn" style="background:#64748b;border-color:#64748b;margin-left:8px">Log out</button></div>
     <div class="hillus">🧓👵<div class="bubble">A healthier mind for a happier you!</div></div>`;
   $('#uGo').onclick = () => show(user.baseline == null ? 'assess' : 'games');
   // Adding a new user does NOT delete anyone: every saved user stays in the list below and can be opened again.
-  $('#uOut').onclick = () => { localStorage.removeItem('uid'); user = null; renderHome(); };
+  if ($('#uOut')) $('#uOut').onclick = () => { localStorage.removeItem('uid'); user = null; renderHome(); };
+  $('#logoutBtn').onclick = logoutAccount;
+  if ($('#accountSettings')) $('#accountSettings').onclick = openAccountSettings;
 
   $('#featureGrid').innerHTML = [
     ['assess', '📋', 'var(--pri-l)', 'Cognitive Assessment', 'Check your cognitive health with simple assessments.', 'Start Assessment', 'var(--pri)'],
@@ -148,21 +153,22 @@ async function renderHome() {
 
 async function renderUserMgr() {
   const box = $('#userMgr'); const us = await api('/users');
-  box.innerHTML = `<h2>👥 Saved users</h2>
-    <p style="color:var(--sub);margin-top:0">${us.length ? 'Pick a user to continue. Adding a new user never removes the others.' : 'No saved users yet. Create the first one above.'}</p>
+  const isAdminAccount = localStorage.authRole === 'admin';
+  const accounts = isAdminAccount ? await api('/admin/accounts') : [];
+  const collection = isAdminAccount ? await api('/admin/data-collection') : null;
+  box.innerHTML = `<h2>👥 ${isAdminAccount ? 'All profiles (Admin)' : 'My profile'}</h2>
+    <p style="color:var(--sub);margin-top:0">${isAdminAccount ? `Total registered profiles: <b>${us.length}</b>.` : (us.length ? 'This is your profile. Only you and the Admin can access it.' : 'No profile yet. Create your profile above.')}</p>
+    ${isAdminAccount && collection ? `<div class="kv" style="margin:12px 0"><div><b>${collection.account_count}</b>Accounts</div><div><b>${collection.profile_count}</b>Profiles</div><div><b>${collection.session_count}</b>Real game sessions</div><div><b>${collection.users_with_sessions}</b>Users with sessions</div><div><b>${collection.readiness?.eligible_users ?? 0}/20</b>Users with 6+ sessions</div><div><b>${collection.readiness?.sequence_count ?? 0}</b>Sequences</div></div><p><small>${collection.readiness?.ready ? 'Real-session data currently meets the configured LSTM/GRU readiness gates.' : (collection.readiness?.reasons || ['Collect more real game sessions before training.']).join(' ')}</small></p><button id="trainingCsv" style="background:#0f766e;border-color:#0f766e;margin-bottom:12px">⬇ Download research game-session CSV</button>` : ''}
     ${us.map(u => `<div class="urow ${user && user.id === u.id ? 'cur' : ''}">
       <div><b>${u.name}</b> ${user && user.id === u.id ? '<span class="badge good">active</span>' : ''}<br>
-        <small>Age ${u.age} · ${u.region} · ${u.sessions} games played · ${u.baseline == null ? 'no assessment yet' : 'baseline ' + Math.round(u.baseline) + '/100'}</small></div>
+        <small>Age ${u.age} · ${u.region} · ${u.sessions} games played · ${u.baseline == null ? 'no assessment yet' : 'baseline ' + Math.round(u.baseline) + '/100'}${isAdminAccount ? ' · Owner: ' + (accounts.find(a => a.id === u.account_id)?.username || 'Unassigned') : ''}</small></div>
+      ${isAdminAccount ? `<label style="display:flex;align-items:center;gap:6px;font-size:12px">Assign owner <select data-owner="${u.id}" style="max-width:150px"><option value="">Unassigned</option>${accounts.map(a => `<option value="${a.id}" ${Number(u.account_id) === a.id ? 'selected' : ''}>${a.username} (${a.role})</option>`).join('')}</select></label>` : ''}
       <div class="uact">
         ${user && user.id === u.id ? '' : `<button data-act="open" data-id="${u.id}">Open</button>`}
-        <button data-act="clear" data-id="${u.id}" style="background:#f59e0b;border-color:#f59e0b">Clear data</button>
-        <button data-act="del" data-id="${u.id}" style="background:#dc2626;border-color:#dc2626">Delete</button>
+        ${isAdminAccount || (user && user.id === u.id) ? `<button data-act="clear" data-id="${u.id}" style="background:#f59e0b;border-color:#f59e0b">Clear data</button><button data-act="del" data-id="${u.id}" style="background:#dc2626;border-color:#dc2626">Delete</button>` : ''}
       </div></div>`).join('')}
-    <div class="row" style="margin-top:12px">
-      <button id="bkDown" style="background:#64748b;border-color:#64748b">⬇ Download backup (all users)</button>
-      <button id="bkUp" style="background:#64748b;border-color:#64748b">⬆ Restore from backup</button>
-      <input type="file" id="bkFile" accept=".json" hidden>
-    </div>`;
+    ${isAdminAccount ? `<div class="row" style="margin-top:12px"><button id="bkDown" style="background:#64748b;border-color:#64748b">⬇ Download backup (all users)</button><button id="bkUp" style="background:#64748b;border-color:#64748b">⬆ Restore from backup</button><input type="file" id="bkFile" accept=".json" hidden></div>` : ''}`;
+  box.querySelectorAll('[data-owner]').forEach(sel => sel.onchange = async () => { try { await api(`/admin/profiles/${sel.dataset.owner}/owner`, {account_id: sel.value || null}, 'PUT'); toast('Profile owner updated.'); renderHome(); } catch(e) { toast(e.message || 'Could not assign profile owner.'); } });
   box.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
     const id = +b.dataset.id, u = us.find(x => x.id === id);
     if (b.dataset.act === 'open') { user = await api('/users/' + id); localStorage.uid = id; renderHome(); }
@@ -175,13 +181,16 @@ async function renderUserMgr() {
       renderHome();
     }
   });
-  $('#bkDown').onclick = () => { location.href = '/api/export'; };
+  if (isAdminAccount) {
+  $('#trainingCsv').onclick = async () => { try { const base = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api' : 'https://dimentiaplatform.onrender.com/api'; const r = await fetch(base + '/admin/training-sessions.csv', {headers:{'Authorization':'Bearer '+localStorage.authToken}}); if (!r.ok) { const j = await r.json().catch(()=>({})); throw new Error(j.error || 'Training dataset download failed'); } const blob = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'research_game_sessions.csv'; a.click(); URL.revokeObjectURL(a.href); } catch(e) { toast(e.message || 'Training dataset download failed'); } };
+  $('#bkDown').onclick = async () => { try { const base = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api' : 'https://dimentiaplatform.onrender.com/api'; const r = await fetch(base + '/export', {headers:{'Authorization':'Bearer '+localStorage.authToken}}); if (!r.ok) throw new Error('Backup download failed'); const blob = await r.blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'memcare_backup.json'; a.click(); URL.revokeObjectURL(a.href); } catch(e) { toast(e.message || 'Backup download failed'); } };
   $('#bkUp').onclick = () => $('#bkFile').click();
   $('#bkFile').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
     try { const r = await api('/import', JSON.parse(await f.text())); toast(`Restored ${r.imported.users} user(s) and ${r.imported.sessions} game sessions.`); renderHome(); }
     catch (err) { toast('That file could not be restored.'); }
   };
+  }
 }
 
 function subScores(u) {  // saved in the database; old browser copy used only as a fallback
@@ -749,11 +758,74 @@ $('#search').addEventListener('keydown', e => {
   if (hit) show(map[hit]);
 });
 
+/* ===== account registration, login and admin recovery ===== */
+function ensureAuthPanel() {
+  if ($('#authPanel')) return;
+  const el = document.createElement('div'); el.id = 'authPanel';
+  el.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(12,24,42,.94);display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;font-family:system-ui,sans-serif';
+  el.innerHTML = `<div style="background:white;color:#172033;border-radius:18px;padding:26px;width:min(440px,100%);box-shadow:0 20px 70px #0005">
+    <div style="text-align:center"><div style="font-size:38px">🧠</div><h2 style="margin:5px 0">NER Cognitive Platform</h2><p style="color:#64748b;margin-top:0">Sign in or create your account</p></div>
+    <div id="authFields"><label style="display:block;margin:12px 0 5px">Username</label><input id="authUsername" autocomplete="username" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px"><label style="display:block;margin:12px 0 5px">Password</label><input id="authPassword" type="password" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px"></div>
+    <p id="authMessage" style="color:#b91c1c;min-height:20px;font-size:14px"></p>
+    <button id="authPrimary" style="width:100%;padding:12px;border:0;border-radius:9px;background:#2563eb;color:white;font-weight:700;cursor:pointer">Login</button>
+    <div style="display:flex;gap:8px;margin-top:10px"><button id="authToggle" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;cursor:pointer">Create account</button><button id="authRecover" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;cursor:pointer">Admin recovery</button></div>
+    <p style="font-size:12px;color:#64748b;margin-bottom:0">Passwords are stored as secure hashes. Keep your admin recovery key private.</p></div>`;
+  document.body.appendChild(el);
+  let mode = 'login';
+  const msg = text => { $('#authMessage').textContent = text || ''; };
+  const setMode = m => {
+    mode = m; msg('');
+    $('#authFields').innerHTML = m === 'recover' ? `<label style="display:block;margin:12px 0 5px">Admin Recovery Key</label><input id="recoveryKey" type="password" autocomplete="off" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px"><label style="display:block;margin:12px 0 5px">New Admin Username</label><input id="authUsername" autocomplete="username" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px"><label style="display:block;margin:12px 0 5px">New Admin Password (12+ characters)</label><input id="authPassword" type="password" autocomplete="new-password" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px">` : `<label style="display:block;margin:12px 0 5px">Username</label><input id="authUsername" autocomplete="username" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px"><label style="display:block;margin:12px 0 5px">Password${m==='register'?' (10+ characters)':''}</label><input id="authPassword" type="password" autocomplete="${m==='register'?'new-password':'current-password'}" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px">`;
+    $('#authPrimary').textContent = m === 'login' ? 'Login' : m === 'register' ? 'Create account' : 'Reset Admin credentials';
+    $('#authToggle').textContent = m === 'register' ? 'Back to login' : 'Create account';
+  };
+  $('#authToggle').onclick = () => setMode(mode === 'register' ? 'login' : 'register');
+  $('#authRecover').onclick = () => setMode(mode === 'recover' ? 'login' : 'recover');
+  $('#authPrimary').onclick = async () => {
+    const username = $('#authUsername')?.value.trim() || '', password = $('#authPassword')?.value || '';
+    const btn = $('#authPrimary'); btn.disabled = true; msg('');
+    try {
+      if (mode === 'recover') {
+        const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api' : 'https://dimentiaplatform.onrender.com/api';
+        const r = await fetch(apiBase + '/admin/recover', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({recovery_key:$('#recoveryKey').value,username,password})});
+        const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Recovery failed');
+        setMode('login'); msg('Admin credentials reset. Please log in with the new credentials.'); return;
+      }
+      const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api' : 'https://dimentiaplatform.onrender.com/api';
+      const r = await fetch(apiBase + '/auth/' + (mode === 'register' ? 'register' : 'login'), {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username,password})});
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Authentication failed');
+      localStorage.authToken = j.token; localStorage.authRole = j.account.role; localStorage.authUsername = j.account.username; localStorage.authAccountId = j.account.id;
+      $('#authPanel').remove();
+      const list = await api('/users');
+      if (list.length) { user = await api('/users/' + list[0].id); localStorage.uid = user.id; }
+      else { user = null; localStorage.removeItem('uid'); }
+      show('home');
+    } catch (e) { msg(e.message || 'Could not connect. Please try again.'); }
+    finally { btn.disabled = false; }
+  };
+}
+function logoutAccount() {
+  localStorage.removeItem('authToken'); localStorage.removeItem('authRole'); localStorage.removeItem('authUsername'); localStorage.removeItem('authAccountId'); localStorage.removeItem('uid'); user = null;
+  ensureAuthPanel();
+}
+async function openAccountSettings() {
+  if (localStorage.authRole !== 'admin') { toast('Account settings are available to Admin only.'); return; }
+  const username = prompt('New Admin username (leave unchanged by entering current username):', localStorage.authUsername || '');
+  if (username === null) return;
+  const current = prompt('Enter current Admin password to confirm:'); if (current === null) return;
+  const newPass = prompt('New Admin password (minimum 12 characters). Leave blank to keep current password:'); if (newPass === null) return;
+  try {
+    const r = await api('/admin/credentials', {username, current_password: current, new_password: newPass}, 'PUT');
+    localStorage.authToken = r.token; localStorage.authUsername = r.account.username; toast('Admin credentials updated successfully.');
+  } catch (e) { toast(e.message || 'Could not update credentials.', true); }
+}
+
 /* ===== boot ===== */
 (async () => {
   applyLang();
+  if (!localStorage.authToken) { ensureAuthPanel(); show('home'); return; }
   if (localStorage.uid) {
-    try { const r = await fetch('/api/users/' + localStorage.uid); if (r.ok) user = await r.json(); else localStorage.removeItem('uid'); }
+    try { const apiBase = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? '/api' : 'https://dimentiaplatform.onrender.com/api'; const r = await fetch(apiBase + '/users/' + localStorage.uid, {headers:{'Authorization':'Bearer '+localStorage.authToken}}); if (r.ok) user = await r.json(); else localStorage.removeItem('uid'); }
     catch (e) { /* server not reachable: stay on the Home page */ }
   }
   show('home');

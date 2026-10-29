@@ -202,3 +202,11 @@ This optional experiment uses the existing SQLite `sessions` table (`user_id`, `
 The task is to estimate whether a user's **next game session accuracy is at least 70%**, using the preceding five sessions. The 70% cutoff is an adjustable operational label for game performance, not a clinical threshold. Results must not be interpreted as dementia diagnosis, cognitive decline, or treatment efficacy. Report accuracy, precision, recall, F1 and confusion matrix only; ROC-AUC is not used.
 
 New API: `GET /api/sequence/summary` reports data readiness and, once genuinely trained, held-out metrics. `POST /api/sequence/predict/<user_id>` estimates next-session game performance only when a trained model is available and that user has at least five saved sessions. The LSTM/GRU model is separate from the existing ML ensemble and ANN model.
+
+## Login, profile ownership and Admin recovery
+
+This updated version adds username/password accounts, role-based Admin controls, profile ownership, Admin credential settings, and a recovery-key flow. Before deployment, read [`AUTH_SETUP.md`](AUTH_SETUP.md) and configure the required Render environment variables. Back up the existing SQLite database first; legacy profiles remain unassigned until Admin assigns their verified owners.
+
+### Persistent real-session data for research
+
+Completed game sessions are saved in SQLite and are used for the optional LSTM/GRU sequence model. For Render, configure a Persistent Disk and set `DATABASE_PATH=/var/data/app.db` (after planning migration of any existing database). Admins can view collection readiness in the profile dashboard and download a pseudonymized research-session CSV. See `AUTH_SETUP.md` for backup, Render persistence, privacy, and training instructions. Train only on real sessions: `python scripts/train_sequence_model.py --input data/research_game_sessions.csv`. The sequence model requires at least 20 users with 6+ sessions each plus additional sequence/class-balance gates; 20 accounts alone are not enough.

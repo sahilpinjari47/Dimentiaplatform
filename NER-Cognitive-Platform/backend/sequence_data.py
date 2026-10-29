@@ -22,6 +22,15 @@ MIN_SESSIONS_PER_USER = DEFAULT_WINDOW + 1
 
 
 def read_sessions(db_path: str) -> pd.DataFrame:
+    """Read session data from SQLite or an Admin-exported pseudonymized CSV."""
+    if str(db_path).lower().endswith(".csv"):
+        df = pd.read_csv(db_path)
+        required = ["id", "user_id", "game", "difficulty", "correct", "wrong", "accuracy",
+                    "avg_rt_ms", "attempts", "completed", "duration_s", "ts"]
+        missing = [c for c in required if c not in df.columns]
+        if missing:
+            raise ValueError("Session CSV is missing required columns: " + ", ".join(missing))
+        return df[required].dropna(subset=["user_id"]).sort_values(["user_id", "ts", "id"], kind="stable")
     con = sqlite3.connect(db_path)
     try:
         df = pd.read_sql_query(

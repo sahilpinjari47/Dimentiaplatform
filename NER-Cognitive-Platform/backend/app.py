@@ -1,29 +1,32 @@
 """Flask backend: serves the frontend + REST API (SQLite storage, ML, adaptive recommendations)."""
-import csv, io, json, logging, os, socket, sqlite3, threading, time, webbrowser
+import csv, io, json, logging, os, socket, sqlite3, threading, time, webbrowser, secrets, re
 from datetime import datetime, timedelta
-from flask import Flask, jsonify, request, Response
+from flask import Flask, jsonify, request, Response, g
 from werkzeug.exceptions import HTTPException
+from werkzeug.security import generate_password_hash, check_password_hash
+from itsdangerous import URLSafeTimedSerializer, BadSignature, SignatureExpired
 import ml
 import ann as ann_model
 import sequence_model as sequence_model
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-DB = os.path.join(BASE, "app.db")
+DB = os.path.abspath(os.environ.get("DATABASE_PATH", os.path.join(BASE, "app.db")))
+os.makedirs(os.path.dirname(DB), exist_ok=True)
 app = Flask(__name__, static_folder=os.path.join(BASE, "..", "frontend"), static_url_path="")
+AUTH_SECRET = os.environ.get("AUTH_SECRET_KEY") or secrets.token_hex(32)
+TOKEN_SERIALIZER = URLSafeTimedSerializer(AUTH_SECRET, salt="ner-cognitive-auth-v1")
+TOKEN_MAX_AGE = 60 * 60 * 12  # 12 hours
+FRONTEND_ORIGIN = os.environ.get("FRONTEND_ORIGIN", "https://dimentiaplatform-frontend.vercel.app")
 
-# YAHAN CORS CODE ADD KARO
 @app.after_request
 def add_cors_headers(response):
     origin = request.headers.get("Origin")
-
-    if origin == "https://dimentiaplatform-frontend.vercel.app":
+    if origin == FRONTEND_ORIGIN:
         response.headers["Access-Control-Allow-Origin"] = origin
         response.headers["Vary"] = "Origin"
         response.headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS"
         response.headers["Access-Control-Allow-Headers"] = "Content-Type, Authorization"
-
     return response
-
 os.makedirs(os.path.join(BASE, "..", "logs"), exist_ok=True)
 logging.basicConfig(filename=os.path.join(BASE, "..", "logs", "app.log"), level=logging.INFO,
                     format="%(asctime)s %(levelname)s %(message)s")
@@ -55,7 +58,8 @@ def init_db():
     con = sqlite3.connect(DB, timeout=15)
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript("""
-    CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, name TEXT, age INT, language TEXT, region TEXT,
+    CREATE TABLE IF NOT EXISTS accounts(id INTEGER PRIMARY KEY, username TEXT UNIQUE COLLATE NOCASE NOT NULL, password_hash TEXT NOT NULL, role TEXT NOT NULL DEFAULT 'user', created TEXT NOT NULL, token_version INTEGER NOT NULL DEFAULT 1);
+    CREATE TABLE IF NOT EXISTS users(id INTEGER PRIMARY KEY, account_id INTEGER, name TEXT, age INT, language TEXT, region TEXT,
         baseline REAL, risk REAL, level TEXT, created TEXT);
     CREATE TABLE IF NOT EXISTS sessions(id INTEGER PRIMARY KEY, user_id INT, game TEXT, difficulty TEXT,
         correct INT, wrong INT, accuracy REAL, avg_rt_ms REAL, attempts INT, completed INT, duration_s REAL, ts TEXT);
@@ -65,15 +69,188 @@ def init_db():
     """)
     # older databases: add the columns that moved from the browser into the database
     cols = {r[1] for r in con.execute("PRAGMA table_info(users)")}
-    for col in ("subscores", "emergency"):
+    for col, declaration in (("subscores", "TEXT"), ("emergency", "TEXT"), ("account_id", "INTEGER")):
         if col not in cols:
-            con.execute(f"ALTER TABLE users ADD COLUMN {col} TEXT")
+            con.execute(f"ALTER TABLE users ADD COLUMN {col} {declaration}")
+    account_cols = {r[1] for r in con.execute("PRAGMA table_info(accounts)")}
+    if "token_version" not in account_cols:
+        con.execute("ALTER TABLE accounts ADD COLUMN token_version INTEGER NOT NULL DEFAULT 1")
+    con.execute("CREATE INDEX IF NOT EXISTS idx_users_account_id ON users(account_id)")
     con.commit(); con.close()
+    # Bootstrap one Admin only when no Admin exists. Set these in Render Environment.
+    admin_name = os.environ.get("ADMIN_USERNAME", "").strip()
+    admin_pass = os.environ.get("ADMIN_PASSWORD", "")
+    if admin_name and admin_pass and len(admin_pass) >= 12:
+        existing = q("SELECT id FROM accounts WHERE role='admin' ORDER BY id LIMIT 1", one=True)
+        if not existing:
+            q("INSERT OR IGNORE INTO accounts(username,password_hash,role,created) VALUES(?,?,?,?)",
+              (admin_name, generate_password_hash(admin_pass), "admin", now()), write=True)
 
 
 now = lambda: datetime.now().isoformat(timespec="seconds")
 mean = lambda xs: sum(xs) / len(xs) if xs else 0
 
+
+# ---------- authentication, roles and account recovery ----------
+PUBLIC_AUTH_PATHS = {"/api/health", "/api/auth/register", "/api/auth/login", "/api/admin/recover"}
+PUBLIC_READ_PREFIXES = ("/api/dataset/", "/api/ann/summary", "/api/lasi/")
+
+def issue_token(account):
+    return TOKEN_SERIALIZER.dumps({"account_id": account["id"], "role": account["role"], "username": account["username"], "token_version": account.get("token_version", 1)})
+
+def account_from_token():
+    header = request.headers.get("Authorization", "")
+    if not header.startswith("Bearer "):
+        return None
+    try:
+        payload = TOKEN_SERIALIZER.loads(header[7:], max_age=TOKEN_MAX_AGE)
+    except (BadSignature, SignatureExpired):
+        return None
+    account = q("SELECT id,username,role,token_version FROM accounts WHERE id=?", (payload.get("account_id"),), one=True)
+    if not account or account["token_version"] != payload.get("token_version", 1):
+        return None
+    return account
+
+def is_admin():
+    return bool(getattr(g, "account", None) and g.account["role"] == "admin")
+
+def owns_profile(uid):
+    if is_admin(): return True
+    if not getattr(g, "account", None): return False
+    return bool(q("SELECT id FROM users WHERE id=? AND account_id=?", (uid, g.account["id"]), one=True))
+
+@app.before_request
+def authenticate_api_requests():
+    if request.method == "OPTIONS":
+        return Response(status=204)
+    if not request.path.startswith("/api/") or request.path in PUBLIC_AUTH_PATHS:
+        return None
+    if request.path.startswith(PUBLIC_READ_PREFIXES):
+        return None
+    g.account = account_from_token()
+    if not g.account:
+        return jsonify(error="Please log in to continue.", code="authentication_required"), 401
+    if request.path in ("/api/export", "/api/import") and not is_admin():
+        return jsonify(error="Admin access required."), 403
+    # Every authenticated /api/admin/* endpoint is Admin-only (recovery is exempt above).
+    if request.path.startswith("/api/admin/") and not is_admin():
+        return jsonify(error="Admin access required."), 403
+    # Profile endpoints: regular users may only read/edit their own profile; only Admin may delete/clear other profiles.
+    m = re.match(r"^/api/users/(\d+)(?:/clear)?$", request.path)
+    if m and not owns_profile(int(m.group(1))):
+        return jsonify(error="You do not have access to this profile."), 403
+    # Sequence prediction uses the profile ID in the URL path.
+    seq_match = re.match(r"^/api/sequence/predict/(\d+)$", request.path)
+    if seq_match and not owns_profile(int(seq_match.group(1))):
+        return jsonify(error="You do not have access to this profile."), 403
+    # Any explicit user_id in query/body must refer to a profile owned by this account (unless Admin).
+    if not is_admin():
+        uid = request.args.get("user_id")
+        if uid is None and request.is_json:
+            payload = request.get_json(silent=True) or {}
+            uid = payload.get("user_id")
+        if uid is not None:
+            try: valid = owns_profile(int(uid))
+            except (TypeError, ValueError): valid = False
+            if not valid:
+                return jsonify(error="You do not have access to this profile."), 403
+        # Resource IDs must belong to one of the caller's profiles.
+        if request.path.startswith("/api/reminders/") and request.path.rsplit("/",1)[-1].split("/")[0].isdigit():
+            rid = int(request.path.split("/api/reminders/",1)[1].split("/",1)[0])
+            row = q("SELECT user_id FROM reminders WHERE id=?", (rid,), one=True)
+            if row and not owns_profile(row["user_id"]): return jsonify(error="Access denied."), 403
+        if request.path.startswith("/api/people/") and request.path.rsplit("/",1)[-1].isdigit():
+            row = q("SELECT user_id FROM people WHERE id=?", (int(request.path.rsplit("/",1)[-1]),), one=True)
+            if row and not owns_profile(row["user_id"]): return jsonify(error="Access denied."), 403
+    return None
+
+@app.post("/api/auth/register")
+def register_account():
+    d = request.get_json(silent=True) or {}
+    username = str(d.get("username", "")).strip()
+    password = str(d.get("password", ""))
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{3,32}", username):
+        return jsonify(error="Username must be 3–32 characters: letters, numbers, dot, underscore or hyphen."), 400
+    if len(password) < 10:
+        return jsonify(error="Password must be at least 10 characters."), 400
+    if q("SELECT id FROM accounts WHERE username=? COLLATE NOCASE", (username,), one=True):
+        return jsonify(error="That username is already taken."), 409
+    aid = q("INSERT INTO accounts(username,password_hash,role,created) VALUES(?,?,?,?)",
+             (username, generate_password_hash(password), "user", now()), write=True)
+    account = q("SELECT id,username,role FROM accounts WHERE id=?", (aid,), one=True)
+    return jsonify(token=issue_token(account), account=account), 201
+
+@app.post("/api/auth/login")
+def login_account():
+    d = request.get_json(silent=True) or {}
+    username = str(d.get("username", "")).strip()
+    password = str(d.get("password", ""))
+    account = q("SELECT * FROM accounts WHERE username=? COLLATE NOCASE", (username,), one=True)
+    if not account or not check_password_hash(account["password_hash"], password):
+        return jsonify(error="Invalid username or password."), 401
+    public = {"id": account["id"], "username": account["username"], "role": account["role"], "token_version": account.get("token_version", 1)}
+    return jsonify(token=issue_token(public), account=public)
+
+@app.post("/api/admin/recover")
+def recover_admin():
+    """Reset the Admin username/password using a secret stored only in hosting environment."""
+    recovery_key = os.environ.get("ADMIN_RECOVERY_KEY", "")
+    if len(recovery_key) < 24:
+        return jsonify(error="Admin recovery is not configured. Set ADMIN_RECOVERY_KEY (at least 24 characters) in the backend environment."), 503
+    d = request.get_json(silent=True) or {}
+    if not secrets.compare_digest(str(d.get("recovery_key", "")), recovery_key):
+        time.sleep(0.8)
+        return jsonify(error="Recovery key is incorrect."), 403
+    username = str(d.get("username", "")).strip()
+    password = str(d.get("password", ""))
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{3,32}", username) or len(password) < 12:
+        return jsonify(error="Choose a 3–32 character username and a password of at least 12 characters."), 400
+    admin = q("SELECT id FROM accounts WHERE role='admin' ORDER BY id LIMIT 1", one=True)
+    if admin:
+        duplicate = q("SELECT id FROM accounts WHERE username=? COLLATE NOCASE AND id<>?", (username, admin["id"]), one=True)
+        if duplicate: return jsonify(error="That username is already in use."), 409
+        q("UPDATE accounts SET username=?,password_hash=?,token_version=token_version+1 WHERE id=?", (username, generate_password_hash(password), admin["id"]), write=True)
+    else:
+        q("INSERT INTO accounts(username,password_hash,role,created) VALUES(?,?,?,?)", (username, generate_password_hash(password), "admin", now()), write=True)
+    logging.warning("Admin credentials were reset using the recovery key")
+    return jsonify(ok=True, message="Admin credentials reset. Log in with the new username and password.")
+
+@app.get("/api/admin/accounts")
+def list_accounts_for_admin():
+    return jsonify(q("SELECT id,username,role,created FROM accounts ORDER BY role DESC,username COLLATE NOCASE"))
+
+@app.put("/api/admin/profiles/<int:uid>/owner")
+def assign_profile_owner(uid):
+    d = request.get_json(silent=True) or {}
+    if not q("SELECT id FROM users WHERE id=?", (uid,), one=True):
+        return jsonify(error="Profile not found."), 404
+    owner = d.get("account_id")
+    if owner in (None, ""):
+        q("UPDATE users SET account_id=NULL WHERE id=?", (uid,), write=True)
+    else:
+        try: owner = int(owner)
+        except (TypeError, ValueError): return jsonify(error="Invalid account ID."), 400
+        if not q("SELECT id FROM accounts WHERE id=?", (owner,), one=True):
+            return jsonify(error="Account not found."), 404
+        q("UPDATE users SET account_id=? WHERE id=?", (owner, uid), write=True)
+    return jsonify(ok=True, profile=q("SELECT id,account_id,name FROM users WHERE id=?", (uid,), one=True))
+
+@app.put("/api/admin/credentials")
+def change_admin_credentials():
+    d = request.get_json(silent=True) or {}
+    account = q("SELECT * FROM accounts WHERE id=? AND role='admin'", (g.account["id"],), one=True)
+    if not account or not check_password_hash(account["password_hash"], str(d.get("current_password", ""))):
+        return jsonify(error="Current password is incorrect."), 403
+    username = str(d.get("username", account["username"])).strip()
+    password = str(d.get("new_password", ""))
+    if not re.fullmatch(r"[A-Za-z0-9_.-]{3,32}", username): return jsonify(error="Username must be 3–32 valid characters."), 400
+    duplicate = q("SELECT id FROM accounts WHERE username=? COLLATE NOCASE AND id<>?", (username, account["id"]), one=True)
+    if duplicate: return jsonify(error="That username is already in use."), 409
+    if password and len(password) < 12: return jsonify(error="New password must be at least 12 characters."), 400
+    q("UPDATE accounts SET username=?,password_hash=?,token_version=token_version+1 WHERE id=?",
+      (username, generate_password_hash(password) if password else account["password_hash"], account["id"]), write=True)
+    updated = q("SELECT id,username,role,token_version FROM accounts WHERE id=?", (account["id"],), one=True)
+    return jsonify(token=issue_token(updated), account=updated, ok=True)
 
 @app.errorhandler(Exception)
 def on_error(e):
@@ -111,6 +288,47 @@ def sequence_summary():
     """Show sequence-model readiness; never trains or fabricates data at server startup."""
     sequence_model.DB_PATH = DB
     return jsonify(sequence_model.summary())
+
+
+@app.get("/api/admin/data-collection")
+def admin_data_collection():
+    """Admin-only overview of real profile and gameplay data collected so far."""
+    sequence_model.DB_PATH = DB
+    summary = sequence_model.summary()
+    readiness = summary.get("readiness", {})
+    return jsonify(
+        account_count=(q("SELECT COUNT(*) AS n FROM accounts", one=True) or {}).get("n", 0),
+        profile_count=(q("SELECT COUNT(*) AS n FROM users", one=True) or {}).get("n", 0),
+        assigned_profile_count=(q("SELECT COUNT(*) AS n FROM users WHERE account_id IS NOT NULL", one=True) or {}).get("n", 0),
+        unassigned_profile_count=(q("SELECT COUNT(*) AS n FROM users WHERE account_id IS NULL", one=True) or {}).get("n", 0),
+        session_count=(q("SELECT COUNT(*) AS n FROM sessions", one=True) or {}).get("n", 0),
+        users_with_sessions=(q("SELECT COUNT(DISTINCT user_id) AS n FROM sessions WHERE user_id IS NOT NULL", one=True) or {}).get("n", 0),
+        readiness=readiness,
+        model_status=summary.get("status", "unknown"),
+        model_message=summary.get("message", "")
+    )
+
+
+@app.get("/api/admin/training-sessions.csv")
+def admin_training_sessions_csv():
+    """Export real game-session rows for research; participant IDs are pseudonymized."""
+    rows = q("SELECT id,user_id,game,difficulty,correct,wrong,accuracy,avg_rt_ms,attempts,completed,duration_s,ts "
+             "FROM sessions WHERE user_id IS NOT NULL ORDER BY user_id,ts,id")
+    participant_ids = {}
+    out = io.StringIO()
+    # Column names match sequence_data.read_sessions; user_id is pseudonymized and no names/emails are exported.
+    fields = ["id", "user_id", "game", "difficulty", "correct", "wrong", "accuracy", "avg_rt_ms",
+              "attempts", "completed", "duration_s", "ts"]
+    writer = csv.DictWriter(out, fieldnames=fields)
+    writer.writeheader()
+    for row in rows:
+        uid = str(row.pop("user_id"))
+        if uid not in participant_ids:
+            participant_ids[uid] = f"participant_{len(participant_ids) + 1:04d}"
+        writer.writerow({"id": row.pop("id"), "user_id": participant_ids[uid], **row})
+    return Response(out.getvalue(), mimetype="text/csv; charset=utf-8",
+                    headers={"Content-Disposition": "attachment; filename=research_game_sessions.csv",
+                             "Cache-Control": "no-store"})
 
 
 @app.post("/api/sequence/predict/<int:uid>")
@@ -165,9 +383,11 @@ USER_TABLES = ("sessions", "reminders", "feedback", "people")
 @app.get("/api/users")
 def list_users():
     """All saved users, newest first, so any browser can pick an existing user instead of creating a new one."""
-    return jsonify(q("SELECT u.id,u.name,u.age,u.language,u.region,u.baseline,u.level,u.created,"
-                     "(SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id) AS sessions "
-                     "FROM users u ORDER BY u.id DESC"))
+    if is_admin():
+        rows = q("SELECT u.id,u.account_id,u.name,u.age,u.language,u.region,u.baseline,u.level,u.created,(SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id) AS sessions FROM users u ORDER BY u.id DESC")
+    else:
+        rows = q("SELECT u.id,u.account_id,u.name,u.age,u.language,u.region,u.baseline,u.level,u.created,(SELECT COUNT(*) FROM sessions s WHERE s.user_id=u.id) AS sessions FROM users u WHERE u.account_id=? ORDER BY u.id DESC", (g.account["id"],))
+    return jsonify(rows)
 
 
 @app.post("/api/users")
@@ -176,8 +396,12 @@ def create_user():
     name = str(d.get("name", "")).strip()
     if not name:
         return jsonify(error="Please enter a name."), 400
-    uid = q("INSERT INTO users(name,age,language,region,created) VALUES(?,?,?,?,?)",
-            (name, int(d.get("age", 65)), d.get("language", "en"), d.get("region", "Assam"), now()), write=True)
+    owner_id = d.get("account_id") if is_admin() and d.get("account_id") else g.account["id"]
+    if not is_admin() and q("SELECT id FROM users WHERE account_id=?", (g.account["id"],), one=True):
+        return jsonify(error="Your account already has a profile. Open your existing profile instead."), 409
+    if owner_id and not q("SELECT id FROM accounts WHERE id=?", (owner_id,), one=True): return jsonify(error="Account not found."), 404
+    uid = q("INSERT INTO users(account_id,name,age,language,region,created) VALUES(?,?,?,?,?,?)",
+            (owner_id, name, int(d.get("age", 65)), d.get("language", "en"), d.get("region", "Assam"), now()), write=True)
     return jsonify(q("SELECT * FROM users WHERE id=?", (uid,), one=True))
 
 
@@ -292,16 +516,38 @@ def assessment():
 # ---------- gameplay sessions ----------
 @app.post("/api/sessions")
 def add_session():
-    d = request.json; c, w = int(d["correct"]), int(d["wrong"])
+    d = request.get_json(silent=True) or {}
+    required = ("user_id", "game", "difficulty", "correct", "wrong")
+    if any(k not in d for k in required):
+        return jsonify(error="Missing required gameplay fields."), 400
+    try:
+        uid, c, w = int(d["user_id"]), int(d["correct"]), int(d["wrong"])
+    except (TypeError, ValueError):
+        return jsonify(error="Invalid user ID or game counters."), 400
+    if c < 0 or w < 0 or c + w > 100000:
+        return jsonify(error="Game counters must be non-negative and within a valid range."), 400
+    game = str(d["game"])
+    if game not in GAMES:
+        return jsonify(error="Unknown game type."), 400
+    diff = str(d["difficulty"]).lower()
+    if diff not in LEVELS:
+        return jsonify(error="Unknown difficulty level."), 400
+    if not q("SELECT id FROM users WHERE id=?", (uid,), one=True):
+        return jsonify(error="Profile not found."), 404
     acc = c / (c + w) if c + w else 0
-    diff = d["difficulty"]
     if diff == "hard":   # defence in depth: hard can never be saved unless it has been earned for this game
-        prev = q("SELECT * FROM sessions WHERE user_id=? AND game=? ORDER BY id DESC LIMIT ?", (d["user_id"], d["game"], HARD_STREAK))
+        prev = q("SELECT * FROM sessions WHERE user_id=? AND game=? ORDER BY id DESC LIMIT ?", (uid, game, HARD_STREAK))
         if not hard_unlocked(prev):
             diff = "medium"
+    try:
+        avg_rt_ms = max(0.0, float(d.get("avg_rt_ms", 0) or 0))
+        duration_s = max(0.0, float(d.get("duration_s", 0) or 0))
+        attempts = max(0, int(d.get("attempts", c + w)))
+        completed = 1 if int(d.get("completed", 1)) else 0
+    except (TypeError, ValueError):
+        return jsonify(error="Invalid gameplay timing or attempt values."), 400
     q("INSERT INTO sessions(user_id,game,difficulty,correct,wrong,accuracy,avg_rt_ms,attempts,completed,duration_s,ts) VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-      (d["user_id"], d["game"], diff, c, w, acc, d.get("avg_rt_ms", 0), d.get("attempts", c + w),
-       int(d.get("completed", 1)), d.get("duration_s", 0), now()), write=True)
+      (uid, game, diff, c, w, acc, avg_rt_ms, attempts, completed, duration_s, now()), write=True)
     return jsonify(accuracy=round(acc, 3), difficulty=diff)
 
 
@@ -444,12 +690,18 @@ def free_port(start):
     return start
 
 
+# Ensure schema migrations and initial Admin bootstrap also run under production WSGI servers.
+init_db()
+
 if __name__ == "__main__":
-    init_db()
     print("Loading the saved model (it is trained only once) ...")
     try:
         ml.get()
     except Exception as e:
         logging.exception("Model init failed"); print("WARNING: model init failed:", e)
-    port = int(os.environ.get("PORT", 10000))
-app.run(host="0.0.0.0", port=port, debug=False)
+    port = free_port(int(os.environ.get("PORT", 5000)))
+    url = f"http://localhost:{port}"
+    print(f"\n  READY  ->  open  {url}   (press Ctrl+C to stop)\n")
+    if not os.environ.get("NO_BROWSER"):
+        threading.Timer(1.2, lambda: webbrowser.open(url)).start()
+    app.run(host="0.0.0.0", port=port, debug=False)

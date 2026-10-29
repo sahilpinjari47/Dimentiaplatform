@@ -6,7 +6,7 @@ Train/validation/test are split by user ID, so one user's sessions cannot leak a
 Target: whether the next session's game accuracy is >= 70%; this is not a clinical target.
 """
 from __future__ import annotations
-import json, os, sys, random
+import argparse, json, os, sys, random
 from datetime import datetime, timezone
 import numpy as np
 from sklearn.model_selection import GroupShuffleSplit
@@ -14,7 +14,7 @@ from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_sc
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "backend"))
 from sequence_data import read_sessions, build_sequences, data_readiness, FEATURE_COLUMNS, DEFAULT_WINDOW
-DB_PATH = os.path.join(ROOT, "backend", "app.db")
+DB_PATH = os.path.abspath(os.environ.get("DATABASE_PATH", os.path.join(ROOT, "backend", "app.db")))
 MODEL_DIR = os.path.join(ROOT, "data", "model")
 METRICS_PATH = os.path.join(MODEL_DIR, "sequence_metrics.json")
 RANDOM_STATE = 42
@@ -27,11 +27,19 @@ def group_split(groups, test_size, seed):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Train the LSTM/GRU game-performance model on real sessions.")
+    parser.add_argument("--input", help="Optional Admin-exported pseudonymized gameplay CSV. If omitted, DATABASE_PATH/SQLite is used.")
+    args = parser.parse_args()
+    data_path = os.path.abspath(args.input) if args.input else DB_PATH
     os.makedirs(MODEL_DIR, exist_ok=True)
-    if not os.path.isfile(DB_PATH):
-        print(f"Not enough real data: database not found at {DB_PATH}. Play games first; no model was trained.")
+    if not os.path.isfile(data_path):
+        print(f"Not enough real data: data source not found at {data_path}. Play games or download the Admin research CSV; no model was trained.")
         return 2
-    sessions = read_sessions(DB_PATH)
+    try:
+        sessions = read_sessions(data_path)
+    except Exception as exc:
+        print(f"Could not read session data: {exc}")
+        return 2
     X, y, groups, meta = build_sequences(sessions)
     readiness = data_readiness(sessions, X, y, groups)
     if not readiness["ready"]:
@@ -107,6 +115,7 @@ def main():
     with open(METRICS_PATH, "w", encoding="utf-8") as f: json.dump(report, f, indent=2)
     print(f"Selected model: {best_type}; test metrics (held-out users):")
     print(json.dumps(report["metrics"], indent=2))
+    print("Data source:", data_path)
     print("Saved model:", best_path); print("Saved metrics:", METRICS_PATH)
     return 0
 
