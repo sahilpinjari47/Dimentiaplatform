@@ -768,7 +768,7 @@ function ensureAuthPanel() {
     <div id="authFields"><label style="display:block;margin:12px 0 5px">Username</label><input id="authUsername" autocomplete="username" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px"><label style="display:block;margin:12px 0 5px">Password</label><input id="authPassword" type="password" autocomplete="current-password" style="box-sizing:border-box;width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px"></div>
     <p id="authMessage" style="color:#b91c1c;min-height:20px;font-size:14px"></p>
     <button id="authPrimary" style="width:100%;padding:12px;border:0;border-radius:9px;background:#2563eb;color:white;font-weight:700;cursor:pointer">Login</button>
-    <div style="display:flex;gap:8px;margin-top:10px"><button id="authToggle" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;cursor:pointer">Create account</button><button id="authRecover" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;cursor:pointer">Admin recovery</button></div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button id="authToggle" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172033;font-size:14px;font-weight:600;cursor:pointer">Create account</button><button id="authRecover" style="flex:1;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:white;color:#172033;font-size:14px;font-weight:600;cursor:pointer">Admin recovery</button></div>
     <p style="font-size:12px;color:#64748b;margin-bottom:0">Passwords are stored as secure hashes. Keep your admin recovery key private.</p></div>`;
   document.body.appendChild(el);
   let mode = 'login';
